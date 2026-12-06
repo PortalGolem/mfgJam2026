@@ -1,7 +1,8 @@
+MarginContainer
 RichTextLabel
+Panel
 Control
 Polygon2D
-Panel
 ColorRect
 MeshInstance3D
 Node3D

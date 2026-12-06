@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dkpogf32kjm2k" path="res://assets/GUI/circuit_board_drawing_26_monochrome_white.png" id="3_g8kuj"]
 [ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
 [ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
+[ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/Managment/dialogue.gd" id="6_yitmd"]
 
 [sub_resource type="Environment" id="Environment_37okk"]
 
@@ -56,9 +57,12 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jq2tr")
 
 [node name="Left" type="Control" parent="GUI/HUD/Panel" unique_id=68745452]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left" unique_id=1483344323]
 position = Vector2(126, 324)
@@ -81,9 +85,12 @@ polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 65
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="Right" type="Control" parent="GUI/HUD/Panel" unique_id=548956848]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right" unique_id=1460656102]
 position = Vector2(1026, 324)
@@ -125,9 +132,40 @@ text = "[i] SCORE: 12030203102
  BOMBS: 5"
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_yitmd")
+
+[node name="Box" type="Panel" parent="GUI/Dialogue" unique_id=33086592]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -249.0
+offset_top = -178.0
+offset_right = 233.0
+offset_bottom = -71.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/Dialogue/Box" unique_id=299537453]
+custom_maximum_size = Vector2(465.665, 93.49)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GUI/Dialogue/Box/MarginContainer" unique_id=278413882]
+layout_mode = 2
+text = "dhijofdsdlhklaewof;sjldb,sglewop;jlfa,sdl;jaewkl,nsdfvl;ewjln,sdflv;jn,eslfdvo;jl,nslo;dfjlaen,ldsdfvojsln,slfdvosjln,lfdvosjln,ewkldfvljsnbmewjkllvdfnbmsaejklvfjldnsbmaejkfl"
 
 [node name="Pause" type="Control" parent="GUI" unique_id=117346299]
 anchors_preset = 0
