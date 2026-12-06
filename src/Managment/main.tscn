@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ben3krh7yms51"]
+
+[node name="Main" type="Node" unique_id=1990813573]
+
+[node name="Managment" type="Node" parent="." unique_id=470171176]
+
+[node name="Level" type="Node3D" parent="." unique_id=1403779405]
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1056922262]
+
+[node name="Player" type="Node3D" parent="." unique_id=1352516445]
+
+[node name="GUI" type="Control" parent="." unique_id=14712387]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HUD" type="Control" parent="GUI" unique_id=447751398]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pause" type="Control" parent="GUI" unique_id=117346299]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Debug" type="Control" parent="GUI" unique_id=459739799]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
