@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://6pimxxkumswc" path="res://src/Managment/main_scene.gd" id="1_4jcy1"]
 
+[sub_resource type="Environment" id="Environment_37okk"]
+
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
 
 [node name="Managment" type="Node" parent="." unique_id=470171176]
 
 [node name="Level" type="Node3D" parent="." unique_id=1403779405]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Level" unique_id=1452573180]
+environment = SubResource("Environment_37okk")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1056922262]
 
@@ -38,3 +43,7 @@ offset_bottom = 40.0
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2108441359]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.6731777, 0)
+projection = 1
