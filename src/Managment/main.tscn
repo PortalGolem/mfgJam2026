@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://ben3krh7yms51"]
 
 [ext_resource type="Script" uid="uid://6pimxxkumswc" path="res://src/Managment/main_scene.gd" id="1_4jcy1"]
+[ext_resource type="PackedScene" uid="uid://b1qsf2tqexwy" path="res://src/Player/player.tscn" id="2_kkr81"]
+[ext_resource type="Texture2D" uid="uid://dkpogf32kjm2k" path="res://assets/GUI/circuit_board_drawing_26_monochrome_white.png" id="3_g8kuj"]
+[ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
+[ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
 
 [sub_resource type="Environment" id="Environment_37okk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2tr"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 252
+border_width_right = 252
+border_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
@@ -18,16 +28,101 @@ environment = SubResource("Environment_37okk")
 
 [node name="Player" type="Node3D" parent="." unique_id=1352516445]
 
+[node name="Player" parent="Player" unique_id=930232710 instance=ExtResource("2_kkr81")]
+
 [node name="GUI" type="Control" parent="." unique_id=14712387]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="Control" parent="GUI" unique_id=447751398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="GUI/HUD" unique_id=2019619158]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jq2tr")
+
+[node name="Left" type="Control" parent="GUI/HUD/Panel" unique_id=68745452]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="HUD" type="Control" parent="GUI" unique_id=447751398]
+[node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left" unique_id=1483344323]
+position = Vector2(126, 324)
+scale = Vector2(1.0039841, 1)
+texture = ExtResource("3_g8kuj")
+region_enabled = true
+region_rect = Rect2(0, 0, 251, 648)
+
+[node name="Polygon2Dleft" type="Polygon2D" parent="GUI/HUD/Panel/Left" unique_id=350583623]
+position = Vector2(0, -4)
+color = Color(1, 0, 0.9500003, 0.6)
+polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
+uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="Polygon2D2left" type="Polygon2D" parent="GUI/HUD/Panel/Left" unique_id=466003635]
+position = Vector2(252, 652)
+rotation = -3.1415925
+color = Color(0.4666667, 0, 1, 0.6)
+polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
+uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="Right" type="Control" parent="GUI/HUD/Panel" unique_id=548956848]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right" unique_id=1460656102]
+position = Vector2(1026, 324)
+scale = Vector2(1.0039841, 1)
+texture = ExtResource("3_g8kuj")
+region_enabled = true
+region_rect = Rect2(267.025, 143.04, 251, 648)
+
+[node name="Polygon2Dright" type="Polygon2D" parent="GUI/HUD/Panel/Right" unique_id=1418417991]
+position = Vector2(900.0002, -4)
+color = Color(0, 1, 0.35000014, 0.6)
+polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
+uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="Polygon2D2right" type="Polygon2D" parent="GUI/HUD/Panel/Right" unique_id=1428420915]
+position = Vector2(1152, 652)
+rotation = -3.1415925
+color = Color(1, 0.36666667, 0, 0.6)
+polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
+uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GUI/HUD/Panel/Right" unique_id=809910253]
+layout_mode = 0
+offset_left = 911.0
+offset_top = 40.0
+offset_right = 1159.0
+offset_bottom = 266.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("4_iwjip")
+theme_override_fonts/italics_font = ExtResource("5_yitmd")
+theme_override_font_sizes/italics_font_size = 23
+bbcode_enabled = true
+text = "[i] SCORE: 12030203102
+
+ LIVES: <3 <3 <3
+
+ BOMBS: 5"
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
 anchors_preset = 0
@@ -47,3 +142,4 @@ offset_bottom = 40.0
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2108441359]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.6731777, 0)
 projection = 1
+size = 17.822

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b1qsf2tqexwy"]
+
+[ext_resource type="Script" uid="uid://da411w0o3q1aw" path="res://src/Player/Scripts/player.gd" id="1_1gn11"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jq2tr"]
+
+[node name="Player" type="Node3D" unique_id=930232710]
+script = ExtResource("1_1gn11")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1294460687]
+mesh = SubResource("BoxMesh_jq2tr")
