@@ -16,6 +16,7 @@ border_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
+DEBUG_SCENE = 0
 
 [node name="Managment" type="Node" parent="." unique_id=470171176]
 

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://15hdoicsnx6j"]
+
+[sub_resource type="Curve3D" id="Curve3D_lp3p6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_37okk"]
+
+[node name="Enemy" type="Path3D" unique_id=1729228558]
+curve = SubResource("Curve3D_lp3p6")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1170636517]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PathFollow3D" unique_id=1584732447]
+mesh = SubResource("BoxMesh_37okk")

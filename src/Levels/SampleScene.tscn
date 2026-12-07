@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bkvt1hhc5eyky"]
 
-[ext_resource type="Script" uid="uid://cc21mjq0vftqt" path="res://src/Levels/SceneManger.gd" id="1_dwn1d"]
-[ext_resource type="PackedScene" uid="uid://ddpfie88qegmd" path="res://src/Objects/spawner.tscn" id="2_8rvld"]
+[ext_resource type="Script" uid="uid://cc21mjq0vftqt" path="res://src/Levels/SceneUtil.gd" id="1_dwn1d"]
+[ext_resource type="Script" uid="uid://d35crk45ybdxv" path="res://src/Levels/sample_enemy_manager.gd" id="2_dwn1d"]
 
 [node name="SampleScene" type="Node3D" unique_id=76774732]
 script = ExtResource("1_dwn1d")
+enemyBankSize = 3
 
-[node name="Spawner" parent="." unique_id=420244220 instance=ExtResource("2_8rvld")]
+[node name="SampleEnemyManager" type="Node" parent="." unique_id=229690244]
+script = ExtResource("2_dwn1d")

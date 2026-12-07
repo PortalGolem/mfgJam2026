@@ -35,8 +35,8 @@ func _input(event: InputEvent) -> void:
 func load_scene(sceneID:int) -> void:
 	#check if scene ID is valid
 	
-	assert( sceneID >= scenePaths.size())
-	assert(sceneID < 0)
+	assert(sceneID <= scenePaths.size())
+	assert(sceneID >= 0)
 	
 	# display loading screen
 	
