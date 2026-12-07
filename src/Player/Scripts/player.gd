@@ -5,6 +5,8 @@ var speed = 0.1
 var x_dir = 0
 var z_dir = 0
 
+# make sure to also change this in the player script
+# if this ever needs to be changed
 var camera_height = 17.822
 var camera_width = (camera_height/9) * 16
 
