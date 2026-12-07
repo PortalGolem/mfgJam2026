@@ -3,10 +3,16 @@ extends Node
 @onready var sceneManager:SceneUtil = $".."
 @onready var sampleEnemy:PackedScene = preload("res://src/Objects/Enemies/Enemy.tscn")
 @onready var samplePath:Curve3D = preload("res://src/Objects/Enemies/Paths/sampleEnemyPath.tres")
+@onready var bullet:PackedScene = preload("res://src/Objects/Bullets/DirectionalBullet.tscn")
+@onready var bouncingBullet:PackedScene = preload("res://src/Objects/Bullets/BouncingBullet.tscn")
+
 
 func _ready() -> void:
 	for i in range(5):
-		sceneManager.create_enemy(sampleEnemy, i * 2, 1, samplePath, Vector3.LEFT * i * 2)
+		sceneManager.create_enemy(sampleEnemy, i * 2, 1, samplePath, Vector3(i * -2, 0, 5))
 	
 	sceneManager.move_enemy(0, 8, 2, samplePath)
+	sceneManager.enemy_shoot(0, bullet, 10, 2, Vector3(0, 0, -1))
+	sceneManager.enemy_shoot(1, bullet, 10, 2, Vector3(0, 0, -1))
+	sceneManager.enemy_shoot(2, bullet, 10, 2, Vector3(0, 0, -1))
 	sceneManager.queue_destroy_enemy(0)

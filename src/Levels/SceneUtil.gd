@@ -4,6 +4,9 @@ extends Node3D
 
 class ActionPatern:
 	var killQueued:bool = false
+	var shoot:bool = false
+	var bullet:PackedScene
+	var direction:Vector3
 	var curve:Curve3D
 	var speed:float
 	var startTime:float
@@ -45,15 +48,25 @@ func _physics_process(delta: float) -> void:
 			else:
 				enemy.pathFollower.position += enemy.direction * enemy.speed * delta
 			
-			if enemy.pathFollower.progress_ratio >= 1.0 and enemy.actionQueue.size() > 0:
-				var nextAction:ActionPatern = enemy.actionQueue[0]
-				if nextAction.killQueued:
+			if enemy.actionQueue.size() == 0:
+				continue
+			
+			var nextAction:ActionPatern = enemy.actionQueue[0]
+			if nextAction.killQueued:
+				if enemy.pathFollower.progress_ratio >= 1.0:
 					remove_child(enemy.path)
 					enemy.path.queue_free()
 					enemy.isSpawned = false
 					currentEnemies[enemyID] = null
-				elif nextAction.startTime < timer:
-					print("Woahhh!")
+			elif nextAction.startTime < timer and enemy.actionQueue.size() > 0:
+				if nextAction.shoot:
+					var bullet:Bullet = nextAction.bullet.instantiate()
+					add_child(bullet)
+					bullet.global_position = enemy.pathFollower.global_position
+					bullet.speed = nextAction.speed
+					bullet.direction = nextAction.direction
+					enemy.actionQueue.remove_at(0)
+				else:
 					enemy.path.global_position = enemy.pathFollower.global_position
 					enemy.path.curve = nextAction.curve
 					enemy.speed = nextAction.speed
@@ -117,3 +130,18 @@ func queue_destroy_enemy(enemyID:int):
 	
 	enemy.actionQueue.append(ActionPatern.new())
 	enemy.actionQueue[-1].killQueued = true
+
+func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, direction:Vector3):
+	var enemy = currentEnemies[enemyID]
+	
+	if enemy == null:
+		return
+
+	enemy.actionQueue.append(ActionPatern.new())
+	var newAction:ActionPatern = enemy.actionQueue[-1]
+	
+	newAction.shoot = true
+	newAction.startTime = startTime
+	newAction.speed = speed
+	newAction.bullet = bullet
+	newAction.direction = direction
