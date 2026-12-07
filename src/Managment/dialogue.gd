@@ -17,7 +17,6 @@ var in_use = true
 func _ready() -> void:
 	var print = "helloworld"
 	var helloworld = print
-	print(helloworld)
 	pass # Replace with function body.
 
 
@@ -31,7 +30,6 @@ func _physics_process(delta: float) -> void:
 	if in_use == true:
 		var char_max = text[page].length()
 		var page_max = text.size()-1
-		print(page_max)
 		
 		#add to the char amount
 		char += char_spd

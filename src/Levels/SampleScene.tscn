@@ -5,7 +5,6 @@
 
 [node name="SampleScene" type="Node3D" unique_id=76774732]
 script = ExtResource("1_dwn1d")
-enemyBankSize = 3
 
 [node name="SampleEnemyManager" type="Node" parent="." unique_id=229690244]
 script = ExtResource("2_dwn1d")

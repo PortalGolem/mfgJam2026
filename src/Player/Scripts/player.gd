@@ -62,8 +62,6 @@ func _physics_process(delta: float) -> void:
 	position.z = clamp(position.z, z_min, z_max)
 	position.x = clamp(position.x, x_min, x_max)
 	
-	print(position.x)
-	print(position.z)
 	
 	if Shooting == true:
 		#bullet spawn code here

@@ -2,8 +2,11 @@ class_name SceneUtil
 
 extends Node3D
 
-@export var enemyBankSize:int
-var enemyBank:Array[Enemy]
+class ActionPatern:
+	var killQueued:bool = false
+	var curve:Curve3D
+	var speed:float
+	var startTime:float
 
 class Enemy:
 	var direction:Vector3
@@ -12,6 +15,8 @@ class Enemy:
 	var startTime:float
 	var speed:float
 	var enemyScene:PackedScene
+	var isSpawned:bool
+	var actionQueue:Array[ActionPatern] = []
 
 var currentEnemies:Array[Enemy] = []
 
@@ -22,49 +27,93 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	timer += delta
-	for enemyID in range(currentEnemies):
+	for enemyID in range(currentEnemies.size()):
+		
 		var enemy = currentEnemies[enemyID]
 		
-		if enemy.direction == Vector3.ZERO:
-			enemy.pathFollower.progress += enemy.speed * delta
-		else:
-			enemy.pathFollower.position += enemy.direction * enemy.speed * delta
+		if (enemy == null):
+			continue
 		
-		if enemy.pathFollower.progress_ratio >= 1.0:
-			remove_child(enemy.path)
-			enemyBank.append(enemy)
-			currentEnemies.remove_at(enemyID)
+		if enemy.startTime < timer:
+			
+			if enemy.isSpawned  == false:
+				enemy.isSpawned = true
+				add_child.call_deferred(enemy.path)
+		
+			if enemy.direction == Vector3.ZERO:
+				enemy.pathFollower.progress += enemy.speed * delta
+			else:
+				enemy.pathFollower.position += enemy.direction * enemy.speed * delta
+			
+			if enemy.pathFollower.progress_ratio >= 1.0 and enemy.actionQueue.size() > 0:
+				var nextAction:ActionPatern = enemy.actionQueue[0]
+				if nextAction.killQueued:
+					remove_child(enemy.path)
+					enemy.path.queue_free()
+					enemy.isSpawned = false
+					currentEnemies[enemyID] = null
+				elif nextAction.startTime < timer:
+					print("Woahhh!")
+					enemy.path.global_position = enemy.pathFollower.global_position
+					enemy.path.curve = nextAction.curve
+					enemy.speed = nextAction.speed
+					enemy.pathFollower.progress = 0
+					enemy.actionQueue.remove_at(0)
 
 func destroy_enemy(enemy):
 	pass
 
-func getEnemyFromBank(enemy:PackedScene) -> Enemy:
-	for e in range(enemyBank.size()):
-		var currentEnemy = enemyBank[e]
-		if currentEnemy.enemyScene == enemy:
-			enemyBank.remove_at(e)
-			return currentEnemy
-	return null
+#func getEnemyFromBank(enemy:PackedScene) -> Enemy:
+	#for e in range(enemyBank.size()):
+		#var currentEnemy = enemyBank[e]
+		#if currentEnemy.enemyScene == enemy:
+			#enemyBank.remove_at(e)
+			#return currentEnemy
+	#return null
 
-func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurve:Curve3D):
+func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurve:Curve3D, startPosition:Vector3) -> int:
 
-	var enemy:Enemy = getEnemyFromBank(enemyScene)
+	#var enemy:Enemy = getEnemyFromBank(enemyScene)
 	
-	if (enemy != null):
-		currentEnemies.append(enemy)
-		var newEnemy = currentEnemies[currentEnemies.size() - 1]
-		newEnemy.direction = Vector3.ZERO
-		newEnemy.speed = speed
-		newEnemy.startTime = startTime
-		newEnemy.enemyScene = enemyScene
-		
-	else:
-		currentEnemies.append(Enemy.new())
-		var newEnemy = currentEnemies[currentEnemies.size() - 1]
-		add_child(newEnemy.path)
-		newEnemy.direction = Vector3.ZERO
-		newEnemy.path = enemyScene.instantiate()
-		newEnemy.pathFollower = newEnemy.get_child(0)
-		newEnemy.speed = speed
-		newEnemy.startTime = startTime
-		newEnemy.enemyScene = enemyScene
+	#if (enemy != null):
+		#currentEnemies.append(enemy)
+		#var newEnemy = currentEnemies[currentEnemies.size() - 1]
+		#newEnemy.direction = Vector3.ZERO
+		#newEnemy.speed = speed
+		#newEnemy.startTime = startTime
+		#newEnemy.enemyScene = enemyScene
+		#newEnemy.path.curve = moveCurve
+		#newEnemy.path.position = startPosition
+	#else:
+	currentEnemies.append(Enemy.new())
+	var newEnemy = currentEnemies[currentEnemies.size() - 1]
+	newEnemy.direction = Vector3.ZERO
+	newEnemy.path = enemyScene.instantiate()
+	newEnemy.pathFollower = newEnemy.path.get_child(0)
+	newEnemy.speed = speed
+	newEnemy.startTime = startTime
+	newEnemy.enemyScene = enemyScene
+	newEnemy.path.curve = moveCurve
+	newEnemy.path.position = startPosition
+	
+	return currentEnemies.size() - 1
+
+func move_enemy(enemyID:int, startTime:float, speed:float, moveCurve:Curve3D):
+	var enemy:Enemy = currentEnemies[enemyID]
+	if (enemy == null):
+		return
+	enemy.actionQueue.append(ActionPatern.new())
+	var enemyAction:ActionPatern = enemy.actionQueue[-1]
+	
+	enemyAction.curve = moveCurve
+	enemyAction.speed = speed
+	enemyAction.startTime = startTime
+	
+func queue_destroy_enemy(enemyID:int):
+	var enemy:Enemy = currentEnemies[enemyID]
+	
+	if enemy == null:
+		return
+	
+	enemy.actionQueue.append(ActionPatern.new())
+	enemy.actionQueue[-1].killQueued = true

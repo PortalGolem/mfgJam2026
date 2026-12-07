@@ -42,8 +42,7 @@ func load_scene(sceneID:int) -> void:
 	
 	# load the whole scene
 	
-	var loadedScene = load(scenePaths[sceneID])
-	
+	var loadedScene = load(scenePaths[sceneID]).instantiate()
 	# loop through all enemies in scene and load their assets
 	
 	$Level.add_child(loadedScene)
