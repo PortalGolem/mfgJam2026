@@ -9,10 +9,10 @@ extends Node
 
 func _ready() -> void:
 	for i in range(5):
-		sceneManager.create_enemy(sampleEnemy, i * 2, 1, samplePath, Vector3(i * -2, 0, 5))
+		sceneManager.create_enemy(sampleEnemy, i * 2, 1, samplePath, Vector3(i * -2, 0, -5))
 	
 	sceneManager.move_enemy(0, 8, 2, samplePath)
-	sceneManager.enemy_shoot(0, bullet, 10, 2, Vector3(0, 0, -1))
-	sceneManager.enemy_shoot(1, bullet, 10, 2, Vector3(0, 0, -1))
-	sceneManager.enemy_shoot(2, bullet, 10, 2, Vector3(0, 0, -1))
+	sceneManager.enemy_shoot(0, bullet, 10, 2, Vector3(0, 0, 1))
+	sceneManager.enemy_shoot(1, bullet, 10, 2, Vector3(0, 0, 1))
+	sceneManager.enemy_shoot(2, bouncingBullet, 6, 3, Vector3(1, 0, 1))
 	sceneManager.queue_destroy_enemy(0)
