@@ -1,5 +1,5 @@
 class_name Bullet
-extends AnimatableBody3D
+extends Node3D
 
 var speed:float:
 	set(value):

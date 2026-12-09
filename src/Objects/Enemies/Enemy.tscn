@@ -4,6 +4,8 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_37okk"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
+
 [node name="Enemy" type="Path3D" unique_id=1729228558]
 curve = SubResource("Curve3D_lp3p6")
 
@@ -12,3 +14,9 @@ loop = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PathFollow3D" unique_id=1584732447]
 mesh = SubResource("BoxMesh_37okk")
+
+[node name="Area3D" type="Area3D" parent="PathFollow3D" unique_id=1288822321]
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PathFollow3D/Area3D" unique_id=1423470691]
+shape = SubResource("BoxShape3D_2m7an")

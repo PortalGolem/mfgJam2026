@@ -65,6 +65,7 @@ func _physics_process(delta: float) -> void:
 	position.x = clamp(position.x, x_min, x_max)
 	
 	
+	
 	if Shooting == true:
 		#bullet spawn code here
 		pass
