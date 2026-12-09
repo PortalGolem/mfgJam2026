@@ -15,6 +15,12 @@ run/main_scene="uid://ben3krh7yms51"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="viewport"
+
 [input]
 
 Left={

@@ -11,8 +11,8 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2tr"]
 bg_color = Color(0, 0, 0, 0)
-border_width_left = 252
-border_width_right = 252
+border_width_left = 420
+border_width_right = 420
 border_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node" unique_id=1990813573]
@@ -65,21 +65,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left" unique_id=1483344323]
-position = Vector2(126, 324)
+[node name="Node2D" type="Node2D" parent="GUI/HUD/Panel/Left" unique_id=1239066299]
+position = Vector2(210, 540)
+scale = Vector2(1.667, 1.667)
+
+[node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=1483344323]
 scale = Vector2(1.0039841, 1)
 texture = ExtResource("3_g8kuj")
 region_enabled = true
 region_rect = Rect2(0, 0, 251, 648)
 
-[node name="Polygon2Dleft" type="Polygon2D" parent="GUI/HUD/Panel/Left" unique_id=350583623]
-position = Vector2(0, -4)
+[node name="Polygon2Dleft" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=350583623]
+position = Vector2(-126, -328)
 color = Color(1, 0, 0.9500003, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
-[node name="Polygon2D2left" type="Polygon2D" parent="GUI/HUD/Panel/Left" unique_id=466003635]
-position = Vector2(252, 652)
+[node name="Polygon2D2left" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=466003635]
+position = Vector2(126, 328)
 rotation = -3.1415925
 color = Color(0.4666667, 0, 1, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
@@ -93,32 +96,37 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right" unique_id=1460656102]
-position = Vector2(1026, 324)
+[node name="Node2D" type="Node2D" parent="GUI/HUD/Panel/Right" unique_id=2012373162]
+position = Vector2(1710, 540)
+scale = Vector2(1.667, 1.667)
+
+[node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1460656102]
 scale = Vector2(1.0039841, 1)
 texture = ExtResource("3_g8kuj")
 region_enabled = true
 region_rect = Rect2(267.025, 143.04, 251, 648)
 
-[node name="Polygon2Dright" type="Polygon2D" parent="GUI/HUD/Panel/Right" unique_id=1418417991]
-position = Vector2(900.0002, -4)
+[node name="Polygon2Dright" type="Polygon2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1418417991]
+position = Vector2(-126, -327)
 color = Color(0, 1, 0.35000014, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
-[node name="Polygon2D2right" type="Polygon2D" parent="GUI/HUD/Panel/Right" unique_id=1428420915]
-position = Vector2(1152, 652)
+[node name="Polygon2D2right" type="Polygon2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1428420915]
+position = Vector2(126, 329)
 rotation = -3.1415925
 color = Color(1, 0.36666667, 0, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="GUI/HUD/Panel/Right" unique_id=809910253]
-layout_mode = 0
-offset_left = 911.0
-offset_top = 40.0
-offset_right = 1159.0
-offset_bottom = 266.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -248.0
+offset_bottom = 226.0
+grow_horizontal = 0
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
