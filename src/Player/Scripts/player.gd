@@ -4,7 +4,8 @@ var CRANK = 1
 
 #movement
 var canmove = true
-var speed = 0.1
+@export var speed = 0.1
+@export var defaultFireRate = .5
 
 var focus = false
 
@@ -22,8 +23,10 @@ var x_max = (camera_width/2) - border_width
 
 var z_min = -(camera_height/2)
 var z_max = (camera_height/2)
+var bulletTimer:float = 0
 
 var Shooting = false
+@onready var bullet:PackedScene = preload("res://src/Objects/Bullets/playerbullet.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -66,8 +69,6 @@ func _physics_process(delta: float) -> void:
 	var x_to = 0
 	var z_to = 0
 	
-	
-	
 	if canmove:
 		var stupiddumbvector = Vector2(x_dir, z_dir)
 		#normalize movement
@@ -77,12 +78,19 @@ func _physics_process(delta: float) -> void:
 		x_to = speed * stupiddumbvector.x
 		z_to = speed * stupiddumbvector.y
 		
+	bulletTimer += delta
 		
 	if Shooting == true:
-		#bullet spawn code here
+		#bullet spawn code for each level
 		if CRANK == 1:
-			#bullet code for this level here
-			pass
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				var newBullet:Bullet = bullet.instantiate()
+				newBullet.direction = Vector3(0, 0, -1) * basis
+				print(newBullet.direction)
+				newBullet.position = position + newBullet.direction
+				newBullet.speed = 5
+				get_parent_node_3d().add_child(newBullet)
 		pass
 	
 	if focus == true:

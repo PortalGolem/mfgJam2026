@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://bjvpc4x5by3w6"]
 
-[ext_resource type="PackedScene" uid="uid://diecj0i1xjw50" path="res://src/Objects/Bullets/Bullet.tscn" id="1_xj6x8"]
+[ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_cc146"]
+[ext_resource type="Texture2D" uid="uid://twhmo2ea7kel" path="res://src/Objects/Bullets/BULLET_BLG.png" id="2_77r0c"]
 
-[node name="Bullet" unique_id=180793623 instance=ExtResource("1_xj6x8")]
+[node name="Bullet" unique_id=232468880 instance=ExtResource("1_cc146")]
+collision_layer = 2
+
+[node name="Sprite3D" parent="." index="1" unique_id=36234954]
+texture = ExtResource("2_77r0c")
