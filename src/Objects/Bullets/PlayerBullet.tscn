@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bjvpc4x5by3w6"]
+
+[ext_resource type="PackedScene" uid="uid://diecj0i1xjw50" path="res://src/Objects/Bullets/Bullet.tscn" id="1_xj6x8"]
+
+[node name="Bullet" unique_id=180793623 instance=ExtResource("1_xj6x8")]
