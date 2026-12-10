@@ -2,7 +2,11 @@
 
 [sub_resource type="Curve3D" id="Curve3D_lp3p6"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2codv"]
+shading_mode = 0
+
 [sub_resource type="BoxMesh" id="BoxMesh_37okk"]
+material = SubResource("StandardMaterial3D_2codv")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
 

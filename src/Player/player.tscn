@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://da411w0o3q1aw" path="res://src/Player/Scripts/player.gd" id="1_1gn11"]
 [ext_resource type="Script" uid="uid://ba307gxa24wbw" path="res://src/Player/hurt_box.gd" id="2_fdvkn"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alv7v"]
+shading_mode = 0
+
 [sub_resource type="BoxMesh" id="BoxMesh_jq2tr"]
+material = SubResource("StandardMaterial3D_alv7v")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lgp2p"]
 size = Vector3(0.3, 1, 0.3)

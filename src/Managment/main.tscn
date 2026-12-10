@@ -6,15 +6,23 @@
 [ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
 [ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
 [ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/Managment/dialogue.gd" id="6_yitmd"]
-[ext_resource type="Shader" uid="uid://d35ujmigbsjiw" path="res://src/Managment/filter_pixel.gdshader" id="7_alv7v"]
+[ext_resource type="Shader" uid="uid://kg721raiurol" path="res://src/Materials/Pixelization.gdshader" id="8_orcbp"]
 
-[sub_resource type="Environment" id="Environment_37okk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
+shader = ExtResource("8_orcbp")
+shader_parameter/pixel_size = 8
+shader_parameter/zoom = Vector2(1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2tr"]
 bg_color = Color(0, 0, 0, 0)
 border_width_left = 420
 border_width_right = 420
 border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Environment" id="Environment_alv7v"]
+background_mode = 1
+ambient_light_source = 1
+reflected_light_source = 1
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jq2tr"]
 emission_shape_scale = Vector3(10.455, 0, 0)
@@ -26,28 +34,33 @@ initial_velocity_min = 10.0
 initial_velocity_max = 10.0
 gravity = Vector3(0, 0, 0)
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_yitmd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdvkn"]
+shading_mode = 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_pji83"]
-material = SubResource("ORMMaterial3D_yitmd")
+material = SubResource("StandardMaterial3D_fdvkn")
 size = Vector2(0.3, 0.3)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bx4nl"]
-render_priority = 0
-shader = ExtResource("7_alv7v")
-
-[sub_resource type="QuadMesh" id="QuadMesh_jq2tr"]
 
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
 DEBUG_SCENE = 0
 
+[node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1033038054]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="ColorRect" type="ColorRect" parent="PostProcessing" unique_id=1599377390]
+material = SubResource("ShaderMaterial_2m7an")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.998, 0.998, 1.002, 0)
+
 [node name="Managment" type="Node" parent="." unique_id=470171176]
 
 [node name="Level" type="Node3D" parent="." unique_id=1403779405]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Level" unique_id=1452573180]
-environment = SubResource("Environment_37okk")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1056922262]
 
@@ -213,6 +226,7 @@ offset_bottom = 40.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2108441359]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.6731777, 0)
+environment = SubResource("Environment_alv7v")
 projection = 1
 size = 17.822
 
@@ -226,8 +240,3 @@ lifetime = 3.3099999999999996
 speed_scale = 3.28
 process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1103614630]
-transform = Transform3D(34.964386, 0, 0, 0, -8.796739e-07, 0.988, 0, -20.124594, -4.318685e-08, 0, 1.5334222, 0)
-material_override = SubResource("ShaderMaterial_bx4nl")
-mesh = SubResource("QuadMesh_jq2tr")
