@@ -7,12 +7,14 @@ signal hit(newHealth:int)
 @export var invincibilityTime:float = 1
 var invincibilityTimer:float = 0
 var currentCollisionCount:int = 0
+@export var health:int = 3
 
 func _physics_process(delta: float) -> void:
 	if (invincibilityTimer > invincibilityTime):
 		if currentCollisionCount > 0:
 			invincibilityTimer = 0
-			hit.emit()
+			health -= 1
+			hit.emit(health)
 			print("HIT!")
 	else:
 		invincibilityTimer += delta

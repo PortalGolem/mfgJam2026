@@ -70,3 +70,8 @@ func _physics_process(delta: float) -> void:
 		#bullet spawn code here
 		pass
 	pass
+
+
+func _on_hurt_box_hit(newHealth: int) -> void:
+	if newHealth > 0:
+		position = Vector3.ZERO
