@@ -3,7 +3,7 @@ render_mode world_vertex_coords;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 
-uniform int pixel_size = 16;
+uniform int pixel_size = 1;
 uniform vec2 zoom = vec2(1.0);
 
 varying vec2 world_pos;

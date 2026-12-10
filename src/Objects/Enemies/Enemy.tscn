@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://15hdoicsnx6j"]
 
+[ext_resource type="Script" uid="uid://bfeviynq3nar5" path="res://src/Objects/Enemies/enemy.gd" id="1_j8pnr"]
+
 [sub_resource type="Curve3D" id="Curve3D_lp3p6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2codv"]
@@ -12,6 +14,7 @@ material = SubResource("StandardMaterial3D_2codv")
 
 [node name="Enemy" type="Path3D" unique_id=1729228558]
 curve = SubResource("Curve3D_lp3p6")
+script = ExtResource("1_j8pnr")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1170636517]
 loop = false
@@ -20,7 +23,10 @@ loop = false
 mesh = SubResource("BoxMesh_37okk")
 
 [node name="Area3D" type="Area3D" parent="PathFollow3D" unique_id=1288822321]
+collision_mask = 2
 monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PathFollow3D/Area3D" unique_id=1423470691]
 shape = SubResource("BoxShape3D_2m7an")
+
+[connection signal="area_entered" from="PathFollow3D/Area3D" to="." method="_on_area_3d_area_entered"]

@@ -27,7 +27,6 @@ var in_use = true
 func _ready() -> void:
 	var print = "helloworld"
 	var helloworld = print
-	print(helloworld)
 	pass # Replace with function body.
 
 
@@ -55,9 +54,6 @@ func _physics_process(delta: float) -> void:
 			if (line.left(1) == '*'):
 				character[poop-1] = line.substr(1, -1)
 				pass
-		
-		print(text)
-		print(character)
 	
 	
 	#displaying
@@ -89,7 +85,6 @@ func _physics_process(delta: float) -> void:
 			else:
 				character_right = shit
 				highlight = true
-		print(character_left + character_right)
 		
 		##display the faces
 		var z = 10

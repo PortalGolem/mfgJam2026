@@ -10,7 +10,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
-shader_parameter/pixel_size = 8
+shader_parameter/pixel_size = 7
 shader_parameter/zoom = Vector2(1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2tr"]
