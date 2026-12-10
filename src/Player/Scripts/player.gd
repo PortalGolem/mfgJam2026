@@ -1,5 +1,8 @@
 extends Node3D
 
+
+
+#movement
 var speed = 0.1
 
 var x_dir = 0
@@ -53,9 +56,15 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	var x_to = 0
 	var z_to = 0
+	var stupiddumbvector = Vector2(x_dir, z_dir)
 	
-	x_to = speed * x_dir
-	z_to = speed * z_dir
+	
+	#normalize movement
+	if (x_dir != 0 && z_dir != 0):
+		stupiddumbvector.normalized()
+	
+	x_to = speed * stupiddumbvector.x
+	z_to = speed * stupiddumbvector.y
 	
 	position.x += x_to
 	position.z += z_to

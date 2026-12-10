@@ -1,10 +1,13 @@
 extends Area3D
 
-# This controls damage, health, and invincibility time. 
 
+
+
+# This controls damage, health, and invincibility time. 
 signal hit(newHealth:int)
 
-@export var invincibilityTime:float = 1
+#this is in seconds
+@export var invincibilityTime:float = 4
 var invincibilityTimer:float = 0
 var currentCollisionCount:int = 0
 

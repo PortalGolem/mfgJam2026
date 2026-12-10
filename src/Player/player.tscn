@@ -6,7 +6,7 @@
 [sub_resource type="BoxMesh" id="BoxMesh_jq2tr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lgp2p"]
-size = Vector3(0.7, 1, 0.7)
+size = Vector3(0.3, 1, 0.3)
 
 [node name="Player" type="Node3D" unique_id=1572074628]
 script = ExtResource("1_1gn11")
@@ -23,3 +23,4 @@ shape = SubResource("BoxShape3D_lgp2p")
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]
+[connection signal="hit" from="HurtBox" to="." method="_on_hurt_box_hit"]
