@@ -1,6 +1,7 @@
 extends Path3D
 
 signal die
+var idNum:int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,6 +15,5 @@ func _process(delta: float) -> void:
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	# do death/damage here. This is called when hit by a bullet.
-	die.emit()
-	print("kms")
+	die.emit(idNum)
 	self.queue_free()

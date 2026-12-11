@@ -108,6 +108,8 @@ func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurv
 	newEnemy.enemyScene = enemyScene
 	newEnemy.path.curve = moveCurve
 	newEnemy.path.position = startPosition
+	newEnemy.path.connect("die", _enemy_die)
+	newEnemy.path.idNum = currentEnemies.size() - 1
 	
 	return currentEnemies.size() - 1
 
@@ -145,3 +147,6 @@ func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, 
 	newAction.speed = speed
 	newAction.bullet = bullet
 	newAction.direction = direction
+
+func _enemy_die(idNumber:int):
+	currentEnemies[idNumber] = null
