@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bjvpc4x5by3w6"]
 
 [ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_cc146"]
-[ext_resource type="Texture2D" uid="uid://twhmo2ea7kel" path="res://src/Objects/Bullets/BULLET_BLG.png" id="2_77r0c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2m7an"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Bullet" unique_id=232468880 instance=ExtResource("1_cc146")]
 collision_layer = 2
 
-[node name="Sprite3D" parent="." index="1" unique_id=36234954]
-texture = ExtResource("2_77r0c")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="0" unique_id=1637113115]
+mesh = SubResource("BoxMesh_2m7an")
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1030831065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

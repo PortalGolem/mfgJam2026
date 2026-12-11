@@ -12,10 +12,19 @@ material = SubResource("StandardMaterial3D_alv7v")
 [sub_resource type="BoxShape3D" id="BoxShape3D_lgp2p"]
 size = Vector3(0.3, 1, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx4nl"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kbhuk"]
+
 [node name="Player" type="Node3D" unique_id=1572074628]
 script = ExtResource("1_1gn11")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1294460687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.53, 0, 0, 0)
 mesh = SubResource("BoxMesh_jq2tr")
 
 [node name="HurtBox" type="Area3D" parent="." unique_id=1612741526]
@@ -24,6 +33,11 @@ script = ExtResource("2_fdvkn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=258866592]
 shape = SubResource("BoxShape3D_lgp2p")
+
+[node name="HITBOX_MARKER" type="MeshInstance3D" parent="." unique_id=240390175]
+transform = Transform3D(0.32, 0, 0, 0, 0.05, 0, 0, 0, 0.32, 0, 0.57357717, 0)
+material_override = SubResource("StandardMaterial3D_bx4nl")
+mesh = SubResource("CylinderMesh_kbhuk")
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]

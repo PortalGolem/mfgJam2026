@@ -237,6 +237,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.8181944, -14.161428)
 extra_cull_margin = 16384.0
 amount = 48
 lifetime = 3.3099999999999996
-speed_scale = 3.28
+speed_scale = 2.01
 process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")

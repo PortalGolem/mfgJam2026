@@ -1,11 +1,15 @@
 extends Node3D
 
-var CRANK = 1
+var CRANK = 6
 
 #movement
 var canmove = true
-@export var speed = 0.1
-@export var defaultFireRate = .5
+@export var speed = 0.2
+@export var defaultFireRate = .07
+var bullet_speed = 65
+var bullet_width:float = 0.7
+var big_bullet_timer = 8
+
 
 var focus = false
 
@@ -78,7 +82,7 @@ func _physics_process(delta: float) -> void:
 		x_to = speed * stupiddumbvector.x
 		z_to = speed * stupiddumbvector.y
 		
-	bulletTimer += delta
+		bulletTimer += delta
 		
 	if Shooting == true:
 		#bullet spawn code for each level
@@ -87,15 +91,91 @@ func _physics_process(delta: float) -> void:
 				bulletTimer = 0
 				var newBullet:Bullet = bullet.instantiate()
 				newBullet.direction = Vector3(0, 0, -1) * basis
-				print(newBullet.direction)
 				newBullet.position = position + newBullet.direction
-				newBullet.speed = 5
+				newBullet.speed = bullet_speed
+				
 				get_parent_node_3d().add_child(newBullet)
+		if CRANK == 2:
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				for i in 2:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 2, bullet_width, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					
+					get_parent_node_3d().add_child(newBullet)
+		if CRANK == 3:
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				for i in 3:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					
+					get_parent_node_3d().add_child(newBullet)
+		if CRANK == 4:
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				for i in 4:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 4, bullet_width, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					
+					get_parent_node_3d().add_child(newBullet)
+		if CRANK >= 5:
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				for i in 3:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					
+					get_parent_node_3d().add_child(newBullet)
+				#PLACE OUTSIDE SPREAD BULLETS
+				for i in 2:
+					var spread = -0.05
+					var number = 0
+					if i == 1:
+						spread *= -1
+						number = 4
+					
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(spread, 0, -1) * basis
+					newBullet.position = bullet_line(position, 5, bullet_width, number) + newBullet.direction
+					newBullet.speed = bullet_speed
+					
+					get_parent_node_3d().add_child(newBullet)
+				
+				#C6
+				if CRANK >= 6:
+					#BEEG BULET
+					var big_bullet_speed = 35
+					var big_bullet_time = 4
+					if big_bullet_timer == 0:
+						var newBullet:Bullet = bullet.instantiate()
+						newBullet.direction = Vector3(0, 0, -1) * basis
+						newBullet.position = position + newBullet.direction
+						newBullet.speed = bullet_speed/2
+						newBullet.scale_object_local(Vector3(2, 1, 2))
+						big_bullet_timer = big_bullet_time
+						get_parent_node_3d().add_child(newBullet)
+						print("SHOOT")
+					else:
+						big_bullet_timer -= 1
+					
+				
 		pass
 	
 	if focus == true:
 		x_to /= 2
 		z_to /= 2
+		$HITBOX_MARKER.visible = true
+	else:
+		$HITBOX_MARKER.visible = false
 	
 	#actually move
 	position.x += x_to
@@ -110,3 +190,6 @@ func _physics_process(delta: float) -> void:
 func _on_hurt_box_hit(newHealth: int) -> void:
 	if newHealth >= 0:
 		position = Vector3(0, 0, 6.5)
+		
+func bullet_line(position, number_of_bullets, width_of_bullet , i):
+			return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
