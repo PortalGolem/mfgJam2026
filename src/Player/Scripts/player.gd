@@ -174,9 +174,9 @@ func _physics_process(delta: float) -> void:
 	if focus == true:
 		x_to /= 2
 		z_to /= 2
-		$HITBOX_MARKER.visible = true
+		$HitboxMarkerCoordinates/HITBOX_MARKER.visible = true
 	else:
-		$HITBOX_MARKER.visible = false
+		$HitboxMarkerCoordinates/HITBOX_MARKER.visible = false
 	
 	#actually move
 	position.x += x_to

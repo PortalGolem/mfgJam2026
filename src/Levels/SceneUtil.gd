@@ -166,3 +166,18 @@ func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, 
 
 func _enemy_die(idNumber:int):
 	currentEnemies[idNumber] = null
+
+func create_boss(bossScene:PackedScene):
+	var newBossScene:Boss = bossScene.instantiate()
+	newBossScene.sceneManager = self
+
+func spawn_bullet_with_speed(bullet:PackedScene, spawnPosition:Vector3, speed:float, direction:Vector3):
+	pass
+
+func spawn_bullet(bullet:PackedScene,  spawnPosition:Vector3):
+	pass
+
+func boss_die():
+	# Here is where the code should go for the end of the level.
+	
+	pass

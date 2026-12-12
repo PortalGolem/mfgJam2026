@@ -18,4 +18,5 @@ signal die
 func _ready() -> void:
 	# set up health bar
 	healthBar = get_tree().get_nodes_in_group("BossHealthBar")[0]
+	healthBar.visible = true
 	health -= 50

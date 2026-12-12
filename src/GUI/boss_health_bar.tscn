@@ -6,6 +6,7 @@
 bg_color = Color(0.5398273, 0.027957842, 0.027978405, 1)
 
 [node name="HealthBar" type="Control" unique_id=1923926020 groups=["BossHealthBar"]]
+visible = false
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
