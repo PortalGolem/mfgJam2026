@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 AudioUtil="*uid://55bdp28gv7pa"
+ScoreMan="*uid://bs13vey07qehq"
 
 [display]
 

@@ -11,6 +11,7 @@ func _ready() -> void:
 	for i in range(5):
 		sceneManager.create_enemy(sampleEnemy, i * 5, 1, samplePath, Vector3(i * -2, 0, -5))
 	
+	sceneManager.screen_shake(.01, 2, 4, .001)
 	sceneManager.move_enemy(0, 8, 2, samplePath)
 	sceneManager.enemy_shoot(0, bullet, 10, 2, Vector3(0, 0, 1))
 	sceneManager.queue_shoot_at_progress(1, bullet, .5, 2, Vector3(0, 0, 1))
