@@ -5,12 +5,13 @@ extends Area3D
 
 # This controls damage, health, and invincibility time. 
 signal hit(newHealth:int)
+signal hitPowerBlock
+signal hitScoreBlock
 
 #visuals
 var gone_time = 1.5
 var gone_timer = 0
-var flash_time = 3
-var flash_timer =  0
+
 
 #this is in seconds
 @export var invincibilityTime:float = 4 + gone_time
@@ -21,12 +22,16 @@ var currentCollisionCount:int = 0
 
 func _physics_process(delta: float) -> void:
 	if (invincibilityTimer > invincibilityTime):
+		#defaults
+		var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
+		material.albedo_color.a = 1
+		$"../MeshInstance3D".set_surface_override_material(0, material)
+		
 		#set
 		if currentCollisionCount > 0:
 			invincibilityTimer = 0
 			health -= 1
 			hit.emit(health)
-			print("HIT!")
 			
 			gone_timer = gone_time
 			
@@ -41,16 +46,24 @@ func _physics_process(delta: float) -> void:
 		else:
 			$"..".visible = true
 			$"..".canmove = true
-			
+				
 		#write flash code later
-		
-		
-
-	
-
+		if gone_timer <= 0:
+			var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
+			material.albedo_color.a = 0.5
+			$"../MeshInstance3D".set_surface_override_material(0, material)
+				
 
 func _on_body_entered(_body: Node3D) -> void:
-	currentCollisionCount += 1
+	if _body.get_parent_node_3d() is ScoreBlock:
+		hitScoreBlock.emit()
+		_body.queue_free()
+	elif _body.get_parent_node_3d() is PowerBlock:
+		hitPowerBlock.emit()
+		_body.queue_free()
+	else:
+		currentCollisionCount += 1
 
 func _on_body_exited(_body: Node3D) -> void:
-	currentCollisionCount -= 1
+	if not _body.get_parent_node_3d() is PowerBlock:
+		currentCollisionCount -= 1

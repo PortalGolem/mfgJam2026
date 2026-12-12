@@ -1,14 +1,26 @@
 extends Node3D
 
 var CRANK = 6
+var CRANK_MAX = 10
+var CRANK_ELEVEN = false
+
+@export var blood_meter = 0
+var blood_tick = 10
+var terminaled = false
+
 
 #movement
 var canmove = true
 @export var speed = 0.2
 @export var defaultFireRate = .07
+var barrel_timer = 0
+var barrelRotation = 0
+var barrel_rotation_tick = 10
+var barrel_Rotation_max = 30
 var bullet_speed = 65
 var bullet_width:float = 0.7
 var big_bullet_timer = 8
+var setUpTerminal := false
 
 
 var focus = false
@@ -30,11 +42,12 @@ var z_max = (camera_height/2)
 var bulletTimer:float = 0
 
 var Shooting = false
-@onready var bullet:PackedScene = preload("res://src/Objects/Bullets/playerbullet.tscn")
+var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
+@onready var terminal:Terminal = $"../../GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	terminal.levelUpComplete.connect(_on_terminal_finish_level_up)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Left"):
@@ -74,6 +87,7 @@ func _physics_process(delta: float) -> void:
 	var z_to = 0
 	
 	if canmove:
+		##MOVEMENT##
 		var stupiddumbvector = Vector2(x_dir, z_dir)
 		#normalize movement
 		if (x_dir != 0 && z_dir != 0):
@@ -82,49 +96,50 @@ func _physics_process(delta: float) -> void:
 		x_to = speed * stupiddumbvector.x
 		z_to = speed * stupiddumbvector.y
 		
-		bulletTimer += delta
+		##rotation##
+		var barrel_time = 0.333
+		barrel_timer += delta
+		if barrel_timer >= barrel_time:
+			if x_dir == 0:
+				if barrelRotation != 0:
+					barrelRotation = move_toward(barrelRotation, 0, barrel_rotation_tick)
+			if x_dir == -1:
+				barrelRotation = move_toward(barrelRotation, -barrel_Rotation_max, barrel_rotation_tick)
+			if x_dir == -1:
+				barrelRotation = move_toward(barrelRotation, barrel_Rotation_max, barrel_rotation_tick)
 		
+		if x_dir == -1:
+			rotation.z = -barrelRotation
+		if x_dir == 1:
+			rotation.z = barrelRotation
+		if x_dir == 0:
+			rotation.z = 0
+			
+	##setting CRANK level##
+	if blood_meter >= blood_tick && terminaled:
+		CRANK += 1
+		terminaled = false
+		blood_meter = 0
+	
+	##make sure you dont over-crank
+	if CRANK_ELEVEN:
+		CRANK = 11
+	else:
+		CRANK = clamp(CRANK, 0, CRANK_MAX)
+	
+	##SHOOTING##
+	bulletTimer += delta
 	if Shooting == true:
-		#bullet spawn code for each level
-		if CRANK == 1:
+		if CRANK <= 4:
 			if bulletTimer > defaultFireRate:
 				bulletTimer = 0
-				var newBullet:Bullet = bullet.instantiate()
-				newBullet.direction = Vector3(0, 0, -1) * basis
-				newBullet.position = position + newBullet.direction
-				newBullet.speed = bullet_speed
-				
-				get_parent_node_3d().add_child(newBullet)
-		if CRANK == 2:
-			if bulletTimer > defaultFireRate:
-				bulletTimer = 0
-				for i in 2:
+				for i in CRANK:
 					var newBullet:Bullet = bullet.instantiate()
 					newBullet.direction = Vector3(0, 0, -1) * basis
-					newBullet.position = bullet_line(position, 2, bullet_width, i) + newBullet.direction
+					newBullet.position = bullet_line(position, CRANK, bullet_width, i) + newBullet.direction
 					newBullet.speed = bullet_speed
-					
 					get_parent_node_3d().add_child(newBullet)
-		if CRANK == 3:
-			if bulletTimer > defaultFireRate:
-				bulletTimer = 0
-				for i in 3:
-					var newBullet:Bullet = bullet.instantiate()
-					newBullet.direction = Vector3(0, 0, -1) * basis
-					newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
-					newBullet.speed = bullet_speed
-					
-					get_parent_node_3d().add_child(newBullet)
-		if CRANK == 4:
-			if bulletTimer > defaultFireRate:
-				bulletTimer = 0
-				for i in 4:
-					var newBullet:Bullet = bullet.instantiate()
-					newBullet.direction = Vector3(0, 0, -1) * basis
-					newBullet.position = bullet_line(position, 4, bullet_width, i) + newBullet.direction
-					newBullet.speed = bullet_speed
-					
-					get_parent_node_3d().add_child(newBullet)
+		
 		if CRANK >= 5:
 			if bulletTimer > defaultFireRate:
 				bulletTimer = 0
@@ -163,19 +178,17 @@ func _physics_process(delta: float) -> void:
 						newBullet.scale_object_local(Vector3(2, 1, 2))
 						big_bullet_timer = big_bullet_time
 						get_parent_node_3d().add_child(newBullet)
-						print("SHOOT")
 					else:
 						big_bullet_timer -= 1
-					
 				
 		pass
 	
 	if focus == true:
 		x_to /= 2
 		z_to /= 2
-		$HITBOX_MARKER.visible = true
+		$HitboxMarkerCoordinates/HITBOX_MARKER.visible = true
 	else:
-		$HITBOX_MARKER.visible = false
+		$HitboxMarkerCoordinates/HITBOX_MARKER.visible = false
 	
 	#actually move
 	position.x += x_to
@@ -192,4 +205,21 @@ func _on_hurt_box_hit(newHealth: int) -> void:
 		position = Vector3(0, 0, 6.5)
 		
 func bullet_line(position, number_of_bullets, width_of_bullet , i):
-			return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
+	return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
+
+
+func _on_hurt_box_hit_power_block() -> void:
+	blood_meter += 1
+	if blood_meter > blood_tick and not setUpTerminal:
+		setUpTerminal = true
+		terminal._blood_ready()
+
+func _on_terminal_finish_level_up() -> void:
+	terminaled = true
+	setUpTerminal = false
+
+##SCOREBLOCKSCROE##
+func _on_hurt_box_hit_score_block() -> void:
+	var scoreblock_score = 100
+	ScoreMan.add_score(scoreblock_score)
+	pass # Replace with function body.

@@ -24,7 +24,6 @@ mesh = SubResource("BoxMesh_37okk")
 
 [node name="Area3D" type="Area3D" parent="PathFollow3D" unique_id=1288822321]
 collision_mask = 2
-monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PathFollow3D/Area3D" unique_id=1423470691]
 shape = SubResource("BoxShape3D_2m7an")

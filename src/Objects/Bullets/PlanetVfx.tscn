@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://5whyuxly6dcg"]
+
+[ext_resource type="Script" uid="uid://bafl64l8ux1na" path="res://src/Objects/Bullets/DirectionalBullet.gd" id="1_wufh5"]
+[ext_resource type="Texture2D" uid="uid://cb4fil51sudga" path="res://src/Objects/Bullets/BULLET_REG.png" id="2_8j06t"]
+
+[node name="Bullet" type="Node3D" unique_id=1543891066]
+script = ExtResource("1_wufh5")
+leave_border = 20
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=36234954]
+transform = Transform3D(0.55, 0, 0, 0, -0.55, -8.3047695e-08, 0, 8.3047695e-08, -0.55, 0, 0.890795, 0)
+axis = 1
+texture = ExtResource("2_8j06t")

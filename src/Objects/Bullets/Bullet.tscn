@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://ms1yx5q5tike" path="res://src/Objects/Bullets/bullet.gd" id="1_2codv"]
 [ext_resource type="Texture2D" uid="uid://cb4fil51sudga" path="res://src/Objects/Bullets/BULLET_REG.png" id="2_urhyo"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
-size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="SphereShape3D" id="SphereShape3D_2m7an"]
+radius = 0.36027998
 
 [node name="Bullet" type="Area3D" unique_id=180793623]
 monitoring = false
@@ -12,7 +12,7 @@ script = ExtResource("1_2codv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1030831065]
 transform = Transform3D(0.985, 0, 0, 0, 0.985, 0, 0, 0, 0.985, 0, 0, 0)
-shape = SubResource("BoxShape3D_2m7an")
+shape = SubResource("SphereShape3D_2m7an")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=36234954]
 transform = Transform3D(0.55, 0, 0, 0, -0.55, -8.3047695e-08, 0, 8.3047695e-08, -0.55, 0, 0.890795, 0)

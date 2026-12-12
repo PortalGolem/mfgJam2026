@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://da411w0o3q1aw" path="res://src/Player/Scripts/player.gd" id="1_1gn11"]
 [ext_resource type="Script" uid="uid://ba307gxa24wbw" path="res://src/Player/hurt_box.gd" id="2_fdvkn"]
+[ext_resource type="Script" uid="uid://cxa8rcyq7g0qt" path="res://src/Player/hitbox_marker_player_follow.gd" id="3_chuli"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alv7v"]
+transparency = 1
 shading_mode = 0
+point_size = 128.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_jq2tr"]
 material = SubResource("StandardMaterial3D_alv7v")
@@ -22,6 +25,7 @@ stencil_color = Color(1, 0, 0, 1)
 
 [node name="Player" type="Node3D" unique_id=1572074628]
 script = ExtResource("1_1gn11")
+blood_meter = 61
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1294460687]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.53, 0, 0, 0)
@@ -34,11 +38,19 @@ script = ExtResource("2_fdvkn")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=258866592]
 shape = SubResource("BoxShape3D_lgp2p")
 
-[node name="HITBOX_MARKER" type="MeshInstance3D" parent="." unique_id=240390175]
+[node name="HitboxMarkerCoordinates" type="Node" parent="." unique_id=2067071037]
+
+[node name="HITBOX_MARKER" type="MeshInstance3D" parent="HitboxMarkerCoordinates" unique_id=240390175]
 transform = Transform3D(0.32, 0, 0, 0, 0.05, 0, 0, 0, 0.32, 0, 0.57357717, 0)
 material_override = SubResource("StandardMaterial3D_bx4nl")
 mesh = SubResource("CylinderMesh_kbhuk")
+script = ExtResource("3_chuli")
+
+[node name="Point" type="Node3D" parent="." unique_id=2120894085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57357717, 0)
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]
 [connection signal="hit" from="HurtBox" to="." method="_on_hurt_box_hit"]
+[connection signal="hitPowerBlock" from="HurtBox" to="." method="_on_hurt_box_hit_power_block"]
+[connection signal="hitScoreBlock" from="HurtBox" to="." method="_on_hurt_box_hit_score_block"]

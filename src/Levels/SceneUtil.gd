@@ -10,6 +10,7 @@ class ActionPatern:
 	var curve:Curve3D
 	var speed:float
 	var startTime:float
+	var queueProgress:float
 
 class Enemy:
 	var direction:Vector3
@@ -21,12 +22,48 @@ class Enemy:
 	var isSpawned:bool
 	var actionQueue:Array[ActionPatern] = []
 
+class Event:
+	var startTime:float
+
+class ScreenShake:
+	extends Event
+	var intesity:float
+	var timeRemaining:float
+	var timeSinceLastShake:float
+	var maxShakeSpeed:float
+
 var currentEnemies:Array[Enemy] = []
+var currentPlanets:Array[Bullet] = []
+var initialPlanetSpeed:Array[float] = []
+var starParticles:GPUParticles3D
+var cameraNode:Node3D
+var cameraInitalPosition:Vector3
+
+var eventQueue:Array[Event] = []
 
 var timer:float = 0
 
 func _ready() -> void:
+	starParticles = get_tree().get_nodes_in_group("StarParticles")[0]
+	cameraNode = get_viewport().get_camera_3d() 
+	cameraInitalPosition = cameraNode.position
 	timer = 0
+
+func _process(delta: float) -> void:
+	var eventsToRemove:Array[int] = []
+	for i in range(eventQueue.size()):
+		if eventQueue[i] is ScreenShake:
+			eventQueue[i].timeRemaining -= delta
+			eventQueue[i].timeSinceLastShake += delta
+			if eventQueue[i].timeSinceLastShake >= eventQueue[i].maxShakeSpeed:
+				cameraNode.position = Vector3(eventQueue[i].intesity * 2 * randf() - eventQueue[i].intesity, cameraInitalPosition.y, eventQueue[i].intesity * 2 * randf() - eventQueue[i].intesity)
+				eventQueue[i].timeSinceLastShake = 0
+			if eventQueue[i].timeRemaining <= 0:
+				eventsToRemove.append(i)
+				cameraNode.position = cameraInitalPosition
+	eventsToRemove.reverse()
+	for i in eventsToRemove:
+		eventQueue.remove_at(i)
 
 func _physics_process(delta: float) -> void:
 	timer += delta
@@ -58,7 +95,7 @@ func _physics_process(delta: float) -> void:
 					enemy.path.queue_free()
 					enemy.isSpawned = false
 					currentEnemies[enemyID] = null
-			elif nextAction.startTime < timer and enemy.actionQueue.size() > 0:
+			elif nextAction.startTime <= timer and nextAction.queueProgress <= enemy.pathFollower.progress_ratio and enemy.actionQueue.size() > 0:
 				if nextAction.shoot:
 					var bullet:Bullet = nextAction.bullet.instantiate()
 					add_child(bullet)
@@ -72,9 +109,6 @@ func _physics_process(delta: float) -> void:
 					enemy.speed = nextAction.speed
 					enemy.pathFollower.progress = 0
 					enemy.actionQueue.remove_at(0)
-
-func destroy_enemy(enemy):
-	pass
 
 #func getEnemyFromBank(enemy:PackedScene) -> Enemy:
 	#for e in range(enemyBank.size()):
@@ -108,6 +142,8 @@ func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurv
 	newEnemy.enemyScene = enemyScene
 	newEnemy.path.curve = moveCurve
 	newEnemy.path.position = startPosition
+	newEnemy.path.connect("die", _enemy_die)
+	newEnemy.path.idNum = currentEnemies.size() - 1
 	
 	return currentEnemies.size() - 1
 
@@ -131,6 +167,21 @@ func queue_destroy_enemy(enemyID:int):
 	enemy.actionQueue.append(ActionPatern.new())
 	enemy.actionQueue[-1].killQueued = true
 
+func queue_shoot_at_progress(enemyID:int, bullet:PackedScene, progress:float, speed:float, direction:Vector3):
+	var enemy = currentEnemies[enemyID]
+	
+	if enemy == null:
+		return
+
+	enemy.actionQueue.append(ActionPatern.new())
+	var newAction:ActionPatern = enemy.actionQueue[-1]
+	
+	newAction.shoot = true
+	newAction.queueProgress = progress
+	newAction.speed = speed
+	newAction.bullet = bullet
+	newAction.direction = direction
+
 func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, direction:Vector3):
 	var enemy = currentEnemies[enemyID]
 	
@@ -145,3 +196,48 @@ func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, 
 	newAction.speed = speed
 	newAction.bullet = bullet
 	newAction.direction = direction
+
+func _enemy_die(idNumber:int):
+	currentEnemies[idNumber] = null
+
+func create_boss(bossScene:PackedScene):
+	var newBossScene:Boss = bossScene.instantiate()
+	newBossScene.sceneManager = self
+
+func spawn_bullet_with_speed(bullet:PackedScene, spawnPosition:Vector3, speed:float, direction:Vector3):
+	var newBullet:Bullet = spawn_bullet(bullet, spawnPosition)
+	newBullet.speed = speed
+	newBullet.direction = direction
+
+func spawn_bullet(bullet:PackedScene,  spawnPosition:Vector3) -> Node3D:
+	var newBullet:Bullet = bullet.instantiate()
+	add_child(newBullet)
+	newBullet.global_position = spawnPosition
+	
+	return newBullet
+
+func spawn_planet(planet:PackedScene, spawnPosition:Vector3, speed:float):
+	var newPlanet:Bullet = spawn_bullet(planet, spawnPosition)
+	newPlanet.speed = speed
+	currentPlanets.append(newPlanet)
+	initialPlanetSpeed.append(speed)
+
+func boss_die():
+	# Here is where the code should go for the end of the level.
+	
+	pass
+
+func set_background_scroll_speed(newSpeedScale:float):
+	starParticles.speed_scale = newSpeedScale
+
+func set_planet_scroll_speed_multiplier(speedMultiplier:float):
+	for i in range(initialPlanetSpeed.size()):
+		currentPlanets[i].speed = speedMultiplier * initialPlanetSpeed[i]
+
+func screen_shake(intensity:float, startTime:float, duration:float, shakeSpeed:float):
+	eventQueue.append(ScreenShake.new())
+	var index = eventQueue.size() - 1
+	eventQueue[index].startTime = startTime
+	eventQueue[index].timeRemaining = duration
+	eventQueue[index].intesity = intensity
+	eventQueue[index].maxShakeSpeed = shakeSpeed
