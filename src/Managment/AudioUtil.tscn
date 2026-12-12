@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://55bdp28gv7pa"]
+
+[ext_resource type="Script" uid="uid://dra7ul8oi0sn1" path="res://src/Managment/AudioUtil.gd" id="1_mmjil"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_hd1bw"]
+
+[node name="AudioUtil" type="AudioStreamPlayer" unique_id=167968506]
+stream = SubResource("AudioStreamPolyphonic_hd1bw")
+autoplay = true
+script = ExtResource("1_mmjil")
