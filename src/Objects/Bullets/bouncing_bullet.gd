@@ -1,16 +1,10 @@
 extends Bullet
 
-# make sure to also change this in the player script
-# if this ever needs to be changed
-var camera_height = 17.822
-var camera_width = (camera_height/9) * 16
-
-var border_width = (camera_width - camera_height)/2 
-var x_min = border_width - (camera_width/2)
-var x_max = (camera_width/2) - border_width
-
-var z_min = -(camera_height/2)
-var z_max = (camera_height/2)
+##two gets added for the two redundant bounces at the creation of a bullet
+var bounces_max = 3 + 2
+var bounces = 0
+var prev_x_velocity = 0
+var prev_z_velocity = 0
 
 var velocity:Vector3
 
@@ -36,5 +30,15 @@ func _physics_process(delta: float) -> void:
 	elif global_position.z < z_min:
 		velocity.z = abs(velocity.z)
 		rotation.y = atan(velocity.x/velocity.z)
-		
+	##check for bounces##
+	if sign(prev_x_velocity) != sign(velocity.x):
+		bounces += 1
+		prev_x_velocity = velocity.x
+	if sign(prev_z_velocity) != sign(velocity.z):
+		bounces += 1
+		prev_z_velocity = velocity.z
+	
 	global_position += velocity * delta
+	
+	if bounces > bounces_max:
+		self.queue_free()
