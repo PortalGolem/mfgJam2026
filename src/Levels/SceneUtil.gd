@@ -22,16 +22,48 @@ class Enemy:
 	var isSpawned:bool
 	var actionQueue:Array[ActionPatern] = []
 
+class Event:
+	var startTime:float
+
+class ScreenShake:
+	extends Event
+	var intesity:float
+	var timeRemaining:float
+	var timeSinceLastShake:float
+	var maxShakeSpeed:float
+
 var currentEnemies:Array[Enemy] = []
 var currentPlanets:Array[Bullet] = []
 var initialPlanetSpeed:Array[float] = []
 var starParticles:GPUParticles3D
+var cameraNode:Node3D
+var cameraInitalPosition:Vector3
+
+var eventQueue:Array[Event] = []
 
 var timer:float = 0
 
 func _ready() -> void:
 	starParticles = get_tree().get_nodes_in_group("StarParticles")[0]
+	cameraNode = get_viewport().get_camera_3d() 
+	cameraInitalPosition = cameraNode.position
 	timer = 0
+
+func _process(delta: float) -> void:
+	var eventsToRemove:Array[int] = []
+	for i in range(eventQueue.size()):
+		if eventQueue[i] is ScreenShake:
+			eventQueue[i].timeRemaining -= delta
+			eventQueue[i].timeSinceLastShake += delta
+			if eventQueue[i].timeSinceLastShake >= eventQueue[i].maxShakeSpeed:
+				cameraNode.position = Vector3(eventQueue[i].intesity * 2 * randf() - eventQueue[i].intesity, cameraInitalPosition.y, eventQueue[i].intesity * 2 * randf() - eventQueue[i].intesity)
+				eventQueue[i].timeSinceLastShake = 0
+			if eventQueue[i].timeRemaining <= 0:
+				eventsToRemove.append(i)
+				cameraNode.position = cameraInitalPosition
+	eventsToRemove.reverse()
+	for i in eventsToRemove:
+		eventQueue.remove_at(i)
 
 func _physics_process(delta: float) -> void:
 	timer += delta
@@ -77,9 +109,6 @@ func _physics_process(delta: float) -> void:
 					enemy.speed = nextAction.speed
 					enemy.pathFollower.progress = 0
 					enemy.actionQueue.remove_at(0)
-
-func destroy_enemy(enemy):
-	pass
 
 #func getEnemyFromBank(enemy:PackedScene) -> Enemy:
 	#for e in range(enemyBank.size()):
@@ -204,3 +233,11 @@ func set_background_scroll_speed(newSpeedScale:float):
 func set_planet_scroll_speed_multiplier(speedMultiplier:float):
 	for i in range(initialPlanetSpeed.size()):
 		currentPlanets[i].speed = speedMultiplier * initialPlanetSpeed[i]
+
+func screen_shake(intensity:float, startTime:float, duration:float, shakeSpeed:float):
+	eventQueue.append(ScreenShake.new())
+	var index = eventQueue.size() - 1
+	eventQueue[index].startTime = startTime
+	eventQueue[index].timeRemaining = duration
+	eventQueue[index].intesity = intensity
+	eventQueue[index].maxShakeSpeed = shakeSpeed
