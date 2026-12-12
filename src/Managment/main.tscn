@@ -11,6 +11,8 @@
 [ext_resource type="Shader" uid="uid://kg721raiurol" path="res://src/Materials/Pixelization.gdshader" id="8_orcbp"]
 [ext_resource type="PackedScene" uid="uid://bmnjexn6j4lo7" path="res://src/GUI/boss_health_bar.tscn" id="8_rasx6"]
 [ext_resource type="Script" uid="uid://bm2ywalt3pu42" path="res://src/GUI/score_display.gd" id="9_3l1wx"]
+[ext_resource type="Texture2D" uid="uid://donnsr2gtw0bj" path="res://src/GUI/stage_card_test.png" id="11_56tpt"]
+[ext_resource type="Script" uid="uid://c2gh5vpc2qf5l" path="res://src/GUI/stage_cards.gd" id="11_58wxf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
@@ -230,8 +232,10 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("11_58wxf")
 
-[node name="StageCard1" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=1427574757]
+[node name="StageCard1" type="TextureRect" parent="GUI/HUD/StageCards" unique_id=43598831]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -244,8 +248,10 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("11_56tpt")
 
-[node name="StageCard2" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=744461446]
+[node name="StageCard2" type="TextureRect" parent="GUI/HUD/StageCards" unique_id=1746190501]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -258,8 +264,10 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("11_56tpt")
 
-[node name="StageCard3" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=1068428532]
+[node name="StageCard3" type="TextureRect" parent="GUI/HUD/StageCards" unique_id=276230926]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -272,6 +280,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("11_56tpt")
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
 layout_mode = 1
