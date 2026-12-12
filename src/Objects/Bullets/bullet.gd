@@ -15,6 +15,7 @@ var x_max = (camera_width/2) - border_width
 var z_min = -(camera_height/2)
 var z_max = (camera_height/2)
 
+
 var speed:float:
 	set(value):
 		speed = value

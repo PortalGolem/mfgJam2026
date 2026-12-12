@@ -6,6 +6,7 @@ extends Area3D
 # This controls damage, health, and invincibility time. 
 signal hit(newHealth:int)
 signal hitPowerBlock
+signal hitScoreBlock
 
 #visuals
 var gone_time = 1.5
@@ -20,7 +21,6 @@ var currentCollisionCount:int = 0
 
 
 func _physics_process(delta: float) -> void:
-	print(health)
 	if (invincibilityTimer > invincibilityTime):
 		#defaults
 		var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
@@ -32,7 +32,6 @@ func _physics_process(delta: float) -> void:
 			invincibilityTimer = 0
 			health -= 1
 			hit.emit(health)
-			print("HIT!")
 			
 			gone_timer = gone_time
 			
@@ -56,7 +55,10 @@ func _physics_process(delta: float) -> void:
 				
 
 func _on_body_entered(_body: Node3D) -> void:
-	if _body.get_parent_node_3d() is PowerBlock:
+	if _body.get_parent_node_3d() is ScoreBlock:
+		hitScoreBlock.emit()
+		_body.queue_free()
+	elif _body.get_parent_node_3d() is PowerBlock:
 		hitPowerBlock.emit()
 		_body.queue_free()
 	else:

@@ -7,9 +7,10 @@
 [ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
 [ext_resource type="PackedScene" uid="uid://vxn4onec7puu" path="res://src/GUI/terminal.tscn" id="5_orcbp"]
 [ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
-[ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/Managment/dialogue.gd" id="6_yitmd"]
+[ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/GUI/dialogue.gd" id="6_yitmd"]
 [ext_resource type="Shader" uid="uid://kg721raiurol" path="res://src/Materials/Pixelization.gdshader" id="8_orcbp"]
 [ext_resource type="PackedScene" uid="uid://bmnjexn6j4lo7" path="res://src/GUI/boss_health_bar.tscn" id="8_rasx6"]
+[ext_resource type="Script" uid="uid://bm2ywalt3pu42" path="res://src/GUI/score_display.gd" id="9_3l1wx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
@@ -193,7 +194,7 @@ color = Color(1, 0.36666667, 0, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="GUI/HUD/Panel/Right" unique_id=809910253]
+[node name="ScoreDisplay" type="RichTextLabel" parent="GUI/HUD/Panel/Right" unique_id=809910253]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -215,9 +216,62 @@ text = "[i] SCORE: 12030203102
  LIVES: <3 <3 <3
 
  BOMBS: 5"
+script = ExtResource("9_3l1wx")
 
 [node name="HealthBar" parent="GUI/HUD/Panel" unique_id=1923926020 instance=ExtResource("8_rasx6")]
 layout_mode = 1
+
+[node name="StageCards" type="Control" parent="GUI/HUD" unique_id=1703939607]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageCard1" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=1427574757]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageCard2" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=744461446]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StageCard3" type="ColorRect" parent="GUI/HUD/StageCards" unique_id=1068428532]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
 layout_mode = 1

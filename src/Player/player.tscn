@@ -53,3 +53,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57357717, 0)
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]
 [connection signal="hit" from="HurtBox" to="." method="_on_hurt_box_hit"]
 [connection signal="hitPowerBlock" from="HurtBox" to="." method="_on_hurt_box_hit_power_block"]
+[connection signal="hitScoreBlock" from="HurtBox" to="." method="_on_hurt_box_hit_score_block"]

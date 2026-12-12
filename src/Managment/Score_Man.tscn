@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bs13vey07qehq"]
+
+[ext_resource type="Script" uid="uid://b6w778bpujtmx" path="res://src/Managment/score_man.gd" id="1_dsg03"]
+[ext_resource type="Texture2D" uid="uid://f20qsuv8xbih" path="res://src/Managment/handsome-young-male-secretary-6473719.webp" id="1_oc4ts"]
+
+[node name="ScoreMan" type="Node" unique_id=740546925]
+script = ExtResource("1_dsg03")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1395423240]
+texture = ExtResource("1_oc4ts")
