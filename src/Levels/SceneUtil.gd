@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 					enemy.path.queue_free()
 					enemy.isSpawned = false
 					currentEnemies[enemyID] = null
-			elif nextAction.startTime < timer and nextAction.queueProgress < enemy.pathFollower.progress_ratio and enemy.actionQueue.size() > 0:
+			elif nextAction.startTime <= timer and nextAction.queueProgress <= enemy.pathFollower.progress_ratio and enemy.actionQueue.size() > 0:
 				if nextAction.shoot:
 					var bullet:Bullet = nextAction.bullet.instantiate()
 					add_child(bullet)
