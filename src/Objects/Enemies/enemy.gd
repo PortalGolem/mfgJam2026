@@ -2,9 +2,15 @@ extends Path3D
 
 signal die
 var idNum:int
+var hp = 3
+var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")]
+var block_picked = preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	block_picked = block_types.pick_random()
+	
 	pass # Replace with function body.
 
 
@@ -15,5 +21,15 @@ func _process(delta: float) -> void:
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	# do death/damage here. This is called when hit by a bullet.
-	die.emit(idNum)
-	self.queue_free()
+	hp -= 1
+	
+	if hp > 0:
+		die.emit(idNum)
+		self.queue_free()
+		
+		var block = block_picked.instantiate()
+		block.global_position = $PathFollow3D.global_position
+		get_parent_node_3d().add_child(block)
+		
+	
+	

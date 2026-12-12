@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ceujbh72i5rgj"]
+
+[ext_resource type="Script" uid="uid://c4r2do1huw3q6" path="res://src/Objects/Enemies/Power Blocks/power_block.gd" id="1_c6dwa"]
+[ext_resource type="Texture2D" uid="uid://by3vp3w5vdsnn" path="res://src/Objects/Enemies/Power Blocks/PowerBlock.png" id="1_eabmj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq2tr"]
+
+[node name="PowerBlock" type="Node3D" unique_id=65795150]
+script = ExtResource("1_c6dwa")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=139162779]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1110403703]
+transform = Transform3D(0.985, 0, 0, 0, 0.985, 0, 0, 0, 0.985, 0, 0, 0)
+shape = SubResource("BoxShape3D_jq2tr")
+
+[node name="Sprite3D" type="Sprite3D" parent="Area3D" unique_id=1062932290]
+transform = Transform3D(0.305, 0, 0, 0, -0.305, -4.605372e-08, 0, 4.605372e-08, -0.305, 0, 0.890795, 0)
+axis = 1
+texture = ExtResource("1_eabmj")

@@ -1,6 +1,13 @@
 extends Node3D
 
-var CRANK = 6
+var CRANK = 1
+var CRANK_MAX = 10
+var CRANK_ELEVEN = false
+
+@export var blood_meter = 0
+var blood_tick = 10
+var terminaled = false
+
 
 #movement
 var canmove = true
@@ -84,6 +91,19 @@ func _physics_process(delta: float) -> void:
 		
 		bulletTimer += delta
 		
+	##setting CRANK level##
+	if blood_meter >= blood_tick && terminaled:
+		CRANK += 1
+		terminaled = false
+		blood_meter = 0
+	
+	##make sure you dont over-crank
+	if CRANK_ELEVEN:
+		CRANK = 11
+	else:
+		CRANK = clamp(CRANK, 0, CRANK_MAX)
+	
+	
 	if Shooting == true:
 		#bullet spawn code for each level
 		if CRANK == 1:
