@@ -28,8 +28,8 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		self.queue_free()
 		
 		var block = block_picked.instantiate()
-		block.global_position = $PathFollow3D.global_position
 		get_parent_node_3d().add_child(block)
+		block.global_position = $PathFollow3D.global_position
 		
 	
 	

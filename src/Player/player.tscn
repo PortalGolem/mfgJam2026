@@ -45,3 +45,4 @@ mesh = SubResource("CylinderMesh_kbhuk")
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]
 [connection signal="hit" from="HurtBox" to="." method="_on_hurt_box_hit"]
+[connection signal="hitPowerBlock" from="HurtBox" to="." method="_on_hurt_box_hit_power_block"]

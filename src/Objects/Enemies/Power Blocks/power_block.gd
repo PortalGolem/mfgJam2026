@@ -1,3 +1,4 @@
+class_name PowerBlock
 extends Node3D
 
 var bounce_speed = 0.05

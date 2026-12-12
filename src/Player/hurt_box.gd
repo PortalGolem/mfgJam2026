@@ -5,6 +5,7 @@ extends Area3D
 
 # This controls damage, health, and invincibility time. 
 signal hit(newHealth:int)
+signal hitPowerBlock
 
 #visuals
 var gone_time = 1.5
@@ -55,7 +56,12 @@ func _physics_process(delta: float) -> void:
 				
 
 func _on_body_entered(_body: Node3D) -> void:
-	currentCollisionCount += 1
+	if _body.get_parent_node_3d() is PowerBlock:
+		hitPowerBlock.emit()
+		_body.queue_free()
+	else:
+		currentCollisionCount += 1
 
 func _on_body_exited(_body: Node3D) -> void:
-	currentCollisionCount -= 1
+	if not _body.get_parent_node_3d() is PowerBlock:
+		currentCollisionCount -= 1

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bmnjexn6j4lo7"]
+
+[ext_resource type="Script" uid="uid://cpdan1oxm21ds" path="res://src/GUI/boss_health_bar.gd" id="1_pao55"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37okk"]
+bg_color = Color(0.5398273, 0.027957842, 0.027978405, 1)
+
+[node name="HealthBar" type="Control" unique_id=1923926020 groups=["BossHealthBar"]]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 420.0
+offset_right = -420.0
+offset_bottom = 43.0
+grow_horizontal = 2
+script = ExtResource("1_pao55")
+
+[node name="Background" type="Panel" parent="." unique_id=1808031968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Background" unique_id=34911568]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="Background/MarginContainer" unique_id=1365303189]
+custom_minimum_size = Vector2(1070, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_37okk")

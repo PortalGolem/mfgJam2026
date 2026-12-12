@@ -1,3 +1,4 @@
+class_name Terminal
 extends Control
 
 var terminalActive = false
@@ -9,9 +10,22 @@ var defaultText:String
 var terminalAcceptingInput = false
 
 var randomMessages := ["Cooling thrusters", "Reloading Amunition", "Conversing with family", "Charging Solar shields", "Decrypting Data"]
+@export var crankMessages := [
+	"stablize quatum processors", 
+	"fry brain cells to appease mind god",
+	"release governmental allegiances", 
+	"make a subtle allusion to ULTRAKILL", 
+	"echo hello world",	
+	"sudo apt install pacman",
+	"replenish caffine iv",
+	"issue command \"feed Mr. Chuddles the hampster\"",
+	"remove chewing gum from foot blaster",
+	"prepare instant ramen",
+	"crank it up"]
 var randomMessageTimer:float = 0.0
 var randomMessageRate:float = 1.0
 var terminalClear:bool = false
+var currentLevel:int = 0
 
 signal levelUpComplete
 
@@ -53,6 +67,8 @@ func _process(delta: float) -> void:
 			textLabel.text = textLabel.text + randomMessages.pick_random() + "\n"
 			randomMessageTimer -= randomMessageRate
 
-func _blood_ready(phrase:String):
-	currentText = phrase
+func _blood_ready():
+	currentText = crankMessages[currentLevel]
+	currentLevel += 1
+	textLabel.text = defaultText
 	terminalAcceptingInput = true

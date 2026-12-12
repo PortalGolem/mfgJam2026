@@ -16,6 +16,7 @@ var canmove = true
 var bullet_speed = 65
 var bullet_width:float = 0.7
 var big_bullet_timer = 8
+var setUpTerminal := false
 
 
 var focus = false
@@ -37,11 +38,12 @@ var z_max = (camera_height/2)
 var bulletTimer:float = 0
 
 var Shooting = false
-@onready var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
+var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
+@onready var terminal:Terminal = $"../../GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	terminal.levelUpComplete.connect(_on_terminal_finish_level_up)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Left"):
@@ -222,4 +224,15 @@ func _on_hurt_box_hit(newHealth: int) -> void:
 		position = Vector3(0, 0, 6.5)
 		
 func bullet_line(position, number_of_bullets, width_of_bullet , i):
-			return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
+	return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
+
+
+func _on_hurt_box_hit_power_block() -> void:
+	blood_meter += 1
+	if blood_meter > blood_tick and not setUpTerminal:
+		setUpTerminal = true
+		terminal._blood_ready()
+
+func _on_terminal_finish_level_up() -> void:
+	terminaled = true
+	setUpTerminal = false
