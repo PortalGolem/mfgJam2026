@@ -10,6 +10,7 @@ class ActionPatern:
 	var curve:Curve3D
 	var speed:float
 	var startTime:float
+	var queueProgress:float
 
 class Enemy:
 	var direction:Vector3
@@ -58,7 +59,7 @@ func _physics_process(delta: float) -> void:
 					enemy.path.queue_free()
 					enemy.isSpawned = false
 					currentEnemies[enemyID] = null
-			elif nextAction.startTime < timer and enemy.actionQueue.size() > 0:
+			elif nextAction.startTime < timer and nextAction.queueProgress < enemy.pathFollower.progress_ratio and enemy.actionQueue.size() > 0:
 				if nextAction.shoot:
 					var bullet:Bullet = nextAction.bullet.instantiate()
 					add_child(bullet)
@@ -132,6 +133,21 @@ func queue_destroy_enemy(enemyID:int):
 	
 	enemy.actionQueue.append(ActionPatern.new())
 	enemy.actionQueue[-1].killQueued = true
+
+func queue_shoot_at_progress(enemyID:int, bullet,PackedScene, progress:float, speed:float, direction:Vector3):
+	var enemy = currentEnemies[enemyID]
+	
+	if enemy == null:
+		return
+
+	enemy.actionQueue.append(ActionPatern.new())
+	var newAction:ActionPatern = enemy.actionQueue[-1]
+	
+	newAction.shoot = true
+	newAction.queueProgress = progress
+	newAction.speed = speed
+	newAction.bullet = bullet
+	newAction.direction = direction
 
 func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, direction:Vector3):
 	var enemy = currentEnemies[enemyID]
