@@ -1,6 +1,6 @@
 extends Node3D
 
-var CRANK = 1
+var CRANK = 6
 var CRANK_MAX = 10
 var CRANK_ELEVEN = false
 
@@ -13,6 +13,7 @@ var terminaled = false
 var canmove = true
 @export var speed = 0.2
 @export var defaultFireRate = .07
+var barrelRotation = 30
 var bullet_speed = 65
 var bullet_width:float = 0.7
 var big_bullet_timer = 8
@@ -83,6 +84,7 @@ func _physics_process(delta: float) -> void:
 	var z_to = 0
 	
 	if canmove:
+		##MOVEMENT##
 		var stupiddumbvector = Vector2(x_dir, z_dir)
 		#normalize movement
 		if (x_dir != 0 && z_dir != 0):
@@ -90,6 +92,14 @@ func _physics_process(delta: float) -> void:
 		
 		x_to = speed * stupiddumbvector.x
 		z_to = speed * stupiddumbvector.y
+		
+		##rotation##
+		if x_dir == -1:
+			rotation.z = -barrelRotation
+		if x_dir == 1:
+			rotation.z = barrelRotation
+		if x_dir == 0:
+			rotation.z = 0
 		
 		bulletTimer += delta
 		
@@ -105,100 +115,59 @@ func _physics_process(delta: float) -> void:
 	else:
 		CRANK = clamp(CRANK, 0, CRANK_MAX)
 	
-	
+	##SHOOTING##
 	if Shooting == true:
-		#bullet spawn code for each level
-		if CRANK == 1:
+		if CRANK <= 4:
 			if bulletTimer > defaultFireRate:
 				bulletTimer = 0
-				var newBullet:Bullet = bullet.instantiate()
-				newBullet.direction = Vector3(0, 0, -1) * basis
-				newBullet.position = position + newBullet.direction
-				newBullet.speed = bullet_speed
-				
-				get_parent_node_3d().add_child(newBullet)
-		if CRANK == 2:
-			if bulletTimer > defaultFireRate:
-				bulletTimer = 0
-				for i in 2:
+				for i in CRANK:
 					var newBullet:Bullet = bullet.instantiate()
 					newBullet.direction = Vector3(0, 0, -1) * basis
-					newBullet.position = position + newBullet.direction
+					newBullet.position = bullet_line(position, CRANK, bullet_width, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					get_parent_node_3d().add_child(newBullet)
+		
+		if CRANK >= 5:
+			if bulletTimer > defaultFireRate:
+				bulletTimer = 0
+				for i in 3:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
 					newBullet.speed = bullet_speed
 					
 					get_parent_node_3d().add_child(newBullet)
-			if CRANK == 2:
-				if bulletTimer > defaultFireRate:
-					bulletTimer = 0
-					for i in 2:
-						var newBullet:Bullet = bullet.instantiate()
-						newBullet.direction = Vector3(0, 0, -1) * basis
-						newBullet.position = bullet_line(position, 2, bullet_width, i) + newBullet.direction
-						newBullet.speed = bullet_speed
-						
-						get_parent_node_3d().add_child(newBullet)
-			if CRANK == 3:
-				if bulletTimer > defaultFireRate:
-					bulletTimer = 0
-					for i in 3:
-						var newBullet:Bullet = bullet.instantiate()
-						newBullet.direction = Vector3(0, 0, -1) * basis
-						newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
-						newBullet.speed = bullet_speed
-						
-						get_parent_node_3d().add_child(newBullet)
-			if CRANK == 4:
-				if bulletTimer > defaultFireRate:
-					bulletTimer = 0
-					for i in 4:
-						var newBullet:Bullet = bullet.instantiate()
-						newBullet.direction = Vector3(0, 0, -1) * basis
-						newBullet.position = bullet_line(position, 4, bullet_width, i) + newBullet.direction
-						newBullet.speed = bullet_speed
-						
-						get_parent_node_3d().add_child(newBullet)
-			if CRANK >= 5:
-				if bulletTimer > defaultFireRate:
-					bulletTimer = 0
-					for i in 3:
-						var newBullet:Bullet = bullet.instantiate()
-						newBullet.direction = Vector3(0, 0, -1) * basis
-						newBullet.position = bullet_line(position, 3, bullet_width, i) + newBullet.direction
-						newBullet.speed = bullet_speed
-						
-						get_parent_node_3d().add_child(newBullet)
-					#PLACE OUTSIDE SPREAD BULLETS
-					for i in 2:
-						var spread = -0.05
-						var number = 0
-						if i == 1:
-							spread *= -1
-							number = 4
-						
-						var newBullet:Bullet = bullet.instantiate()
-						newBullet.direction = Vector3(spread, 0, -1) * basis
-						newBullet.position = bullet_line(position, 5, bullet_width, number) + newBullet.direction
-						newBullet.speed = bullet_speed
-						
-						get_parent_node_3d().add_child(newBullet)
+				#PLACE OUTSIDE SPREAD BULLETS
+				for i in 2:
+					var spread = -0.05
+					var number = 0
+					if i == 1:
+						spread *= -1
+						number = 4
 					
-					#C6
-					if CRANK >= 6:
-						#BEEG BULET
-						var big_bullet_speed = 35
-						var big_bullet_time = 4
-						if big_bullet_timer == 0:
-							var newBullet:Bullet = bullet.instantiate()
-							newBullet.direction = Vector3(0, 0, -1) * basis
-							newBullet.position = position + newBullet.direction
-							newBullet.speed = bullet_speed/2
-							newBullet.scale_object_local(Vector3(2, 1, 2))
-							big_bullet_timer = big_bullet_time
-							get_parent_node_3d().add_child(newBullet)
-							print("SHOOT")
-						else:
-							big_bullet_timer -= 1
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(spread, 0, -1) * basis
+					newBullet.position = bullet_line(position, 5, bullet_width, number) + newBullet.direction
+					newBullet.speed = bullet_speed
 					
+					get_parent_node_3d().add_child(newBullet)
+				
+				#C6
+				if CRANK >= 6:
+					#BEEG BULET
+					var big_bullet_speed = 35
+					var big_bullet_time = 4
+					if big_bullet_timer == 0:
+						var newBullet:Bullet = bullet.instantiate()
+						newBullet.direction = Vector3(0, 0, -1) * basis
+						newBullet.position = position + newBullet.direction
+						newBullet.speed = bullet_speed/2
+						newBullet.scale_object_local(Vector3(2, 1, 2))
+						big_bullet_timer = big_bullet_time
+						get_parent_node_3d().add_child(newBullet)
+						print("SHOOT")
+					else:
+						big_bullet_timer -= 1
 				
 		pass
 	

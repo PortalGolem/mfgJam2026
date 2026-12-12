@@ -3,8 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://diecj0i1xjw50" path="res://src/Objects/Bullets/Bullet.tscn" id="1_3sggx"]
 [ext_resource type="Script" uid="uid://7j7lcb8flai4" path="res://src/Objects/Bullets/bouncing_bullet.gd" id="2_vqwet"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
+size = Vector3(0.5, 0.5, 0.5)
+
 [node name="Bullet" unique_id=232468880 instance=ExtResource("1_3sggx")]
 script = ExtResource("2_vqwet")
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=1030831065]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0, 0, 0)
+shape = SubResource("BoxShape3D_2m7an")
