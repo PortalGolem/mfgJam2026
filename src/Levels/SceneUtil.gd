@@ -23,10 +23,14 @@ class Enemy:
 	var actionQueue:Array[ActionPatern] = []
 
 var currentEnemies:Array[Enemy] = []
+var currentPlanets:Array[Bullet] = []
+var initialPlanetSpeed:Array[float] = []
+var starParticles:GPUParticles3D
 
 var timer:float = 0
 
 func _ready() -> void:
+	starParticles = get_tree().get_nodes_in_group("StarParticles")[0]
 	timer = 0
 
 func _physics_process(delta: float) -> void:
@@ -183,7 +187,20 @@ func spawn_bullet(bullet:PackedScene,  spawnPosition:Vector3) -> Node3D:
 	
 	return newBullet
 
+func spawn_planet(planet:PackedScene, spawnPosition:Vector3, speed:float):
+	var newPlanet:Bullet = spawn_bullet(planet, spawnPosition)
+	newPlanet.speed = speed
+	currentPlanets.append(newPlanet)
+	initialPlanetSpeed.append(speed)
+
 func boss_die():
 	# Here is where the code should go for the end of the level.
 	
 	pass
+
+func set_background_scroll_speed(newSpeedScale:float):
+	starParticles.speed_scale = newSpeedScale
+
+func set_planet_scroll_speed_multiplier(speedMultiplier:float):
+	for i in range(initialPlanetSpeed.size()):
+		currentPlanets[i].speed = speedMultiplier * initialPlanetSpeed[i]
