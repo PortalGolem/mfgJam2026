@@ -19,5 +19,4 @@ func _physics_process(delta: float) -> void:
 	velocity += bounce_speed - speed
 	
 	position.z += -velocity
-	print(position)
 	pass

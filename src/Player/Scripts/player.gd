@@ -13,7 +13,10 @@ var terminaled = false
 var canmove = true
 @export var speed = 0.2
 @export var defaultFireRate = .07
-var barrelRotation = 30
+var barrel_timer = 0
+var barrelRotation = 0
+var barrel_rotation_tick = 10
+var barrel_Rotation_max = 30
 var bullet_speed = 65
 var bullet_width:float = 0.7
 var big_bullet_timer = 8
@@ -94,15 +97,24 @@ func _physics_process(delta: float) -> void:
 		z_to = speed * stupiddumbvector.y
 		
 		##rotation##
+		var barrel_time = 0.333
+		barrel_timer += delta
+		if barrel_timer >= barrel_time:
+			if x_dir == 0:
+				if barrelRotation != 0:
+					barrelRotation = move_toward(barrelRotation, 0, barrel_rotation_tick)
+			if x_dir == -1:
+				barrelRotation = move_toward(barrelRotation, -barrel_Rotation_max, barrel_rotation_tick)
+			if x_dir == -1:
+				barrelRotation = move_toward(barrelRotation, barrel_Rotation_max, barrel_rotation_tick)
+		
 		if x_dir == -1:
 			rotation.z = -barrelRotation
 		if x_dir == 1:
 			rotation.z = barrelRotation
 		if x_dir == 0:
 			rotation.z = 0
-		
-		bulletTimer += delta
-		
+			
 	##setting CRANK level##
 	if blood_meter >= blood_tick && terminaled:
 		CRANK += 1
@@ -116,6 +128,7 @@ func _physics_process(delta: float) -> void:
 		CRANK = clamp(CRANK, 0, CRANK_MAX)
 	
 	##SHOOTING##
+	bulletTimer += delta
 	if Shooting == true:
 		if CRANK <= 4:
 			if bulletTimer > defaultFireRate:
@@ -165,7 +178,6 @@ func _physics_process(delta: float) -> void:
 						newBullet.scale_object_local(Vector3(2, 1, 2))
 						big_bullet_timer = big_bullet_time
 						get_parent_node_3d().add_child(newBullet)
-						print("SHOOT")
 					else:
 						big_bullet_timer -= 1
 				
@@ -205,3 +217,9 @@ func _on_hurt_box_hit_power_block() -> void:
 func _on_terminal_finish_level_up() -> void:
 	terminaled = true
 	setUpTerminal = false
+
+##SCOREBLOCKSCROE##
+func _on_hurt_box_hit_score_block() -> void:
+	var scoreblock_score = 100
+	ScoreMan.add_score(scoreblock_score)
+	pass # Replace with function body.

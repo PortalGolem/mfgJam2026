@@ -3,7 +3,9 @@ extends Path3D
 signal die
 var idNum:int
 var hp = 3
-var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")]
+var score = 50
+
+var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn"), preload("res://src/Objects/Enemies/Power Blocks/ScoreBlock.tscn")]
 var block_picked = preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")
 
 
@@ -30,6 +32,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		var block = block_picked.instantiate()
 		get_parent_node_3d().add_child(block)
 		block.global_position = $PathFollow3D.global_position
-		
+		#add score
+		ScoreMan.add_score(score)
 	
 	
