@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bufj2cjjy1oap"]
+
+[ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_oibqd"]
+[ext_resource type="Texture2D" uid="uid://bpcw1h1mp75gu" path="res://src/Objects/Bullets/BULLET_DIAMOND.png" id="2_andl2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aafuv"]
+size = Vector3(0.275, 1, 0.29)
+
+[node name="Bullet" unique_id=232468880 instance=ExtResource("1_oibqd")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1030831065]
+transform = Transform3D(0.6965002, 0, 0.6965002, 0, 0.985, 0, -0.6965002, 0, 0.6965002, 0, 0, -0.135)
+shape = SubResource("BoxShape3D_aafuv")
+
+[node name="Sprite3D" parent="." index="1" unique_id=36234954]
+texture = ExtResource("2_andl2")

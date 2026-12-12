@@ -9,8 +9,7 @@ signal hit(newHealth:int)
 #visuals
 var gone_time = 1.5
 var gone_timer = 0
-var flash_time = 3
-var flash_timer =  0
+
 
 #this is in seconds
 @export var invincibilityTime:float = 4 + gone_time
@@ -20,7 +19,13 @@ var currentCollisionCount:int = 0
 
 
 func _physics_process(delta: float) -> void:
+	print(health)
 	if (invincibilityTimer > invincibilityTime):
+		#defaults
+		var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
+		material.albedo_color.a = 1
+		$"../MeshInstance3D".set_surface_override_material(0, material)
+		
 		#set
 		if currentCollisionCount > 0:
 			invincibilityTimer = 0
@@ -41,13 +46,13 @@ func _physics_process(delta: float) -> void:
 		else:
 			$"..".visible = true
 			$"..".canmove = true
-			
+				
 		#write flash code later
-		
-		
-
-	
-
+		if gone_timer <= 0:
+			var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
+			material.albedo_color.a = 0.5
+			$"../MeshInstance3D".set_surface_override_material(0, material)
+				
 
 func _on_body_entered(_body: Node3D) -> void:
 	currentCollisionCount += 1
