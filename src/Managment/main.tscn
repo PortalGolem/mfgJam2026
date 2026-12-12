@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b1qsf2tqexwy" path="res://src/Player/player.tscn" id="2_kkr81"]
 [ext_resource type="Texture2D" uid="uid://dkpogf32kjm2k" path="res://assets/GUI/circuit_board_drawing_26_monochrome_white.png" id="3_g8kuj"]
 [ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
+[ext_resource type="PackedScene" uid="uid://vxn4onec7puu" path="res://src/GUI/terminal.tscn" id="5_orcbp"]
 [ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
 [ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/Managment/dialogue.gd" id="6_yitmd"]
 [ext_resource type="Shader" uid="uid://kg721raiurol" path="res://src/Materials/Pixelization.gdshader" id="8_orcbp"]
@@ -100,6 +101,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1500.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -125,6 +127,32 @@ rotation = -3.1415925
 color = Color(0.4666667, 0, 1, 0.6)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/HUD/Panel/Left" unique_id=411363939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/HUD/Panel/Left/VBoxContainer" unique_id=743571536]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Terminal" parent="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer" unique_id=2070811529 instance=ExtResource("5_orcbp")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.25
+
+[node name="Control" type="Control" parent="GUI/HUD/Panel/Left/VBoxContainer" unique_id=251227908]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
 
 [node name="Right" type="Control" parent="GUI/HUD/Panel" unique_id=548956848]
 layout_mode = 1

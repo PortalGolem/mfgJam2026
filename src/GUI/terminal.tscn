@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://vxn4onec7puu"]
+
+[ext_resource type="Script" uid="uid://cach75kun5kul" path="res://src/GUI/terminal.gd" id="1_okhex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_okhex"]
+bg_color = Color(0.14044744, 0.14044747, 0.14044738, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_37okk"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+
+[node name="Terminal" type="Control" unique_id=2070811529]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_okhex")
+
+[node name="Panel" type="Panel" parent="." unique_id=665888141]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_okhex")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=2115579741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_37okk")
+text = "Press Tab to use terminal"
+scroll_active = false
+scroll_following = true
+scroll_following_visible_characters = true
+shortcut_keys_enabled = false
