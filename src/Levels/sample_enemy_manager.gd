@@ -18,5 +18,5 @@ func _ready() -> void:
 	for i in range(10):
 		sceneManager.create_enemy(sampleEnemy, i * .5, 2, samplePath, Vector3.ZERO)
 	for i in range(25):
-		sceneManager.enemy_shoot(2, bouncingBullet, 6, 3, Vector3(cos((i * PI)/12.5), 0, sin(i * PI/12.5)))
+		sceneManager.enemy_shoot(2, bouncingBullet, 15, 3, Vector3(cos((i * PI)/12.5), 0, sin(i * PI/12.5)))
 	sceneManager.queue_destroy_enemy(0)

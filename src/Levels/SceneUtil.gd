@@ -172,10 +172,16 @@ func create_boss(bossScene:PackedScene):
 	newBossScene.sceneManager = self
 
 func spawn_bullet_with_speed(bullet:PackedScene, spawnPosition:Vector3, speed:float, direction:Vector3):
-	pass
+	var newBullet:Bullet = spawn_bullet(bullet, spawnPosition)
+	newBullet.speed = speed
+	newBullet.direction = direction
 
-func spawn_bullet(bullet:PackedScene,  spawnPosition:Vector3):
-	pass
+func spawn_bullet(bullet:PackedScene,  spawnPosition:Vector3) -> Node3D:
+	var newBullet:Bullet = bullet.instantiate()
+	add_child(newBullet)
+	newBullet.global_position = spawnPosition
+	
+	return newBullet
 
 func boss_die():
 	# Here is where the code should go for the end of the level.
