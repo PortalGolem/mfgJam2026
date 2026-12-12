@@ -134,7 +134,7 @@ func queue_destroy_enemy(enemyID:int):
 	enemy.actionQueue.append(ActionPatern.new())
 	enemy.actionQueue[-1].killQueued = true
 
-func queue_shoot_at_progress(enemyID:int, bullet,PackedScene, progress:float, speed:float, direction:Vector3):
+func queue_shoot_at_progress(enemyID:int, bullet:PackedScene, progress:float, speed:float, direction:Vector3):
 	var enemy = currentEnemies[enemyID]
 	
 	if enemy == null:
