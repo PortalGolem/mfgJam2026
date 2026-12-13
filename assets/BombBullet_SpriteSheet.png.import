@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jyfa7ouwwhku"
-path="res://.godot/imported/BouncyBullet_Spritesheet.png-d4fa1f7560d7ab8fe420db2201b6516d.ctex"
+uid="uid://d3uvppgrtrahy"
+path="res://.godot/imported/BombBullet_SpriteSheet.png-537b04a2f96772f20170154d93610a35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://src/Objects/Bullets/BouncyBullet_Spritesheet.png"
-dest_files=["res://.godot/imported/BouncyBullet_Spritesheet.png-d4fa1f7560d7ab8fe420db2201b6516d.ctex"]
+source_file="res://assets/BombBullet_SpriteSheet.png"
+dest_files=["res://.godot/imported/BombBullet_SpriteSheet.png-537b04a2f96772f20170154d93610a35.ctex"]
 
 [params]
 

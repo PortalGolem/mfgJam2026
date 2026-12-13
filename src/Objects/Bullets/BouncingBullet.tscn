@@ -2,9 +2,67 @@
 
 [ext_resource type="PackedScene" uid="uid://diecj0i1xjw50" path="res://src/Objects/Bullets/Bullet.tscn" id="1_3sggx"]
 [ext_resource type="Script" uid="uid://7j7lcb8flai4" path="res://src/Objects/Bullets/bouncing_bullet.gd" id="2_vqwet"]
+[ext_resource type="Texture2D" uid="uid://jyfa7ouwwhku" path="res://assets/BouncyBullet_Spritesheet.png" id="3_yevu4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
 size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yevu4"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eaeax"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2q0xi"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvs10"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_upvu5"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yh168"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqkj7"]
+atlas = ExtResource("3_yevu4")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_huevf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yevu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eaeax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2q0xi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvs10")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_upvu5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yh168")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqkj7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Bullet" unique_id=232468880 instance=ExtResource("1_3sggx")]
 script = ExtResource("2_vqwet")
@@ -12,3 +70,12 @@ script = ExtResource("2_vqwet")
 [node name="CollisionShape3D" parent="." index="0" unique_id=1030831065]
 transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0, 0, 0)
 shape = SubResource("BoxShape3D_2m7an")
+
+[node name="Sprite3D" parent="." index="1" unique_id=36234954]
+transform = Transform3D(0.5170202, 0, 0, 0, -0.5170202, -7.806788e-08, 0, 7.806788e-08, -0.5170202, 0, 0.6359067, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." index="2" unique_id=891959949]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.75278556, 0)
+sprite_frames = SubResource("SpriteFrames_huevf")
+frame_progress = 0.75602186
+speed_scale = 5.5

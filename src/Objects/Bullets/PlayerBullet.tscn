@@ -5,7 +5,6 @@
 
 [node name="Bullet2" unique_id=232468880 instance=ExtResource("1_cc146")]
 collision_layer = 2
-leave_border = 0.5
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=1030831065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
