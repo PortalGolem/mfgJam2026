@@ -1,9 +1,9 @@
 class_name Player
 extends Node3D
 
-var CRANK = 10
+var CRANK = 1
 var CRANK_MAX = 10
-var CRANK_ELEVEN = true
+var CRANK_ELEVEN = false
 
 
 @export var blood_meter = 0
