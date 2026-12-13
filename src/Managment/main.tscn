@@ -848,5 +848,5 @@ process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")
 
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="Player/Player" method="_on_terminal_finish_level_up"]
-[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/HUD/Panel/Left/Crank_GUI" method="_on_terminal_level_up_complete"]
+[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]

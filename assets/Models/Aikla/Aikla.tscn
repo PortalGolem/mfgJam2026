@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cw1jv1wgcylp4"]
+
+[ext_resource type="PackedScene" uid="uid://bt03bhklvimvq" path="res://assets/Models/Aikla/AiklaPosed.glb" id="1_7ocgw"]
+[ext_resource type="Texture2D" uid="uid://cdhaog6pw7ky1" path="res://assets/Models/Aikla/AiklaColor.png" id="2_5ecbd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88q82"]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_5ecbd")
+
+[node name="Aikla - pose export" unique_id=871115807 instance=ExtResource("1_7ocgw")]
+
+[node name="Aikla_001" parent="." index="0" unique_id=1026890545]
+surface_material_override/0 = SubResource("StandardMaterial3D_88q82")

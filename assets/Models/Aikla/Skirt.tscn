@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://byxecgldauo4f"]
+
+[ext_resource type="PackedScene" uid="uid://c4aqmf8chfhrv" path="res://assets/Models/Aikla/Skirt/Skirt.glb" id="1_7euid"]
+[ext_resource type="Texture2D" uid="uid://dqvl24d0pasye" path="res://assets/Models/Aikla/Skirt/Skirt_Color.png" id="2_i11hw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ft0pj"]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_i11hw")
+
+[node name="Aikla - glb export" unique_id=396224336 instance=ExtResource("1_7euid")]
+
+[node name="Arm_003" parent="." index="0" unique_id=1281474204]
+surface_material_override/0 = SubResource("StandardMaterial3D_ft0pj")
