@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dra7ul8oi0sn1" path="res://src/Managment/AudioUtil.gd" id="1_mmjil"]
 
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_hd1bw"]
+polyphony = 128
 
 [node name="AudioUtil" type="AudioStreamPlayer" unique_id=167968506]
 stream = SubResource("AudioStreamPolyphonic_hd1bw")

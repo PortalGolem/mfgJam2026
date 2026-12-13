@@ -115,6 +115,8 @@ func _physics_process(delta: float) -> void:
 		CRANK += 1
 		terminaled = false
 		blood_meter = 0
+		$HurtBox.invincibilityTimer = 0
+		
 	
 	##make sure you dont over-crank
 	if CRANK_ELEVEN:
