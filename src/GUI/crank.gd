@@ -1,6 +1,6 @@
 extends Control
 ##CONNEXT A SIGNAL FROM THE LEVEL MAN TO _SET_CARD
-var CRANK = preload("res://assets/CRANK.mp3")
+var CRANK = preload("res://assets/CRAAAAAAAANK.mp3")
 var on_screen_timer = 0
 var on_screen_time = 1
 var start_x = -1175.0
