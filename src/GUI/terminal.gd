@@ -45,6 +45,7 @@ func _input(event: InputEvent) -> void:
 			textLabel.text = ""
 	elif event.is_action_pressed("ConfirmTerminal") and currentCharacterCount > len(currentText):
 		# check if the player has completed the terminal check
+		currentCharacterCount = 0
 		levelUpComplete.emit()
 		terminalActive = false
 		terminalAcceptingInput = false

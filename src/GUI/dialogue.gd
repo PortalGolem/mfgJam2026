@@ -84,30 +84,25 @@ func _physics_process(delta: float) -> void:
 			var shit = character[page].substr(0, pee)
 			
 			if character[page][pee+1] == 'L':
-				print("CHARACTER!")
+				print("set up character left")
 				character_left = shit
-				var image = Image.new()
-				var itex = ImageTexture.new()
-				image.load(character_left)
-				character_left_portrait.texture = itex
+				character_left_portrait.texture = load(character_left)
 				highlight = false
+				character_left_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
+				character_right_portrait.modulate = Color(0.5, 0.5, 0.5, 1)
 			else:
-				print("CHARACTER!")
+				print("set up character right")
 				character_right = shit
-				var image = Image.new()
-				var itex = ImageTexture.new()
-				image.load(character_right)
-				character_left_portrait.texture = itex
+				character_right_portrait.texture = load(character_right)
 				highlight = true
+				character_right_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
+				character_left_portrait.modulate = Color(0.5, 0.5, 0.5, 1)
+				
 		
 		##display the faces
 		var z = 10
 		var x_left = -10
 		var x_right = 10
-		
-		
-		print(character_left)
-		
 		
 		#behaviours on button press
 		if Input.is_action_just_pressed("Shoot"):

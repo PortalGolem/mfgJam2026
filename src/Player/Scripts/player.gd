@@ -83,7 +83,6 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	print(barrelRotation)
 	var x_to = 0
 	var z_to = 0
 	

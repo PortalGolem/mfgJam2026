@@ -612,7 +612,7 @@ text = "[i] SCORE: 12030203102
 script = ExtResource("9_3l1wx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GUI/HUD/Panel/Right" unique_id=1007771026]
-position = Vector2(1713, 806)
+position = Vector2(1712, 826)
 sprite_frames = SubResource("SpriteFrames_jq2tr")
 autoplay = "default"
 frame_progress = 0.111087285
@@ -751,6 +751,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("6_yitmd")
 
 [node name="Box" type="Panel" parent="GUI/Dialogue" unique_id=33086592]
@@ -760,12 +761,47 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -249.0
+offset_left = -209.0
 offset_top = -178.0
-offset_right = 233.0
-offset_bottom = -71.0
+offset_right = 273.0
+offset_bottom = -71.00049
 grow_horizontal = 2
 grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1198241214]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -491.0
+offset_top = -275.5
+offset_right = -91.0
+offset_bottom = 124.5
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5
+stretch_mode = 2
+
+[node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1201835413]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -275.5
+offset_right = 409.0
+offset_bottom = 124.5
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5
+stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="GUI/Dialogue/Box" unique_id=299537453]
 custom_maximum_size = Vector2(465.665, 93.49)
@@ -773,22 +809,16 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.16748
+offset_top = 6.755005
+offset_right = -8.167511
+offset_bottom = -6.7549973
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="GUI/Dialogue/Box/MarginContainer" unique_id=278413882]
 layout_mode = 2
 text = "dhijofdsdlhklaewof;sjldb,sglewop;jlfa,sdl;jaewkl,nsdfvl;ewjln,sdflv;jn,eslfdvo;jl,nslo;dfjlaen,ldsdfvojsln,slfdvosjln,lfdvosjln,ewkldfvljsnbmewjkllvdfnbmsaejklvfjldnsbmaejkfl"
-
-[node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1198241214]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1067571562]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="Pause" type="Control" parent="GUI" unique_id=117346299]
 anchors_preset = 0
