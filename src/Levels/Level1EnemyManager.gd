@@ -1,6 +1,8 @@
 extends Node
 
 @onready var sceneManager:SceneUtil = $".."
+##BOSS##
+var boss = preload("res://src/Objects/Bosses/Stage1Boss.tscn")
 
 ##ENEMIES
 @onready var regEnemy:PackedScene = preload("res://src/Objects/Enemies/Enemy.tscn")
@@ -19,6 +21,7 @@ extends Node
 
 func _ready() -> void:
 	AudioUtil.play_music(AudioUtil.TRACK.STAGE_1)
+	
 	var timer = 0
 	
 	#COMING DOWN WITH DIAMON BULLETS
@@ -101,6 +104,7 @@ func _ready() -> void:
 		floatyEnemyAttack(ptime2, Vector3(-9, 0, 0), one_down_right, bullspd)
 		floatyEnemyAttack(ptime2, Vector3(3, 0, 0), one_down_left, bullspd)
 	
+	sceneManager.queue_create_boss(boss, 115)
 	
 
 

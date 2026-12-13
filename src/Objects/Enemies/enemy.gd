@@ -4,6 +4,7 @@ signal die
 var idNum:int
 @export var hp = 1
 var score = 50
+var bowser:float
 
 var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn"), preload("res://src/Objects/Enemies/Power Blocks/ScoreBlock.tscn")]
 var block_picked = preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")
@@ -17,7 +18,11 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	bowser += delta
+	if bowser >= 0.075:
+		$"PathFollow3D/Basic Enemy - pose export_001".rotation.x += deg_to_rad(30)
+		bowser = 0
 	pass
 
 

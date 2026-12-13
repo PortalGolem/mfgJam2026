@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ybrmnpg5f18i"]
+
+[ext_resource type="PackedScene" uid="uid://dnfebam68kagr" path="res://src/Objects/Bosses/boss.tscn" id="1_kwaja"]
+[ext_resource type="Script" uid="uid://cu53ajnko3pwd" path="res://src/Objects/Bosses/stage1boss.gd" id="2_o8lbm"]
+[ext_resource type="Texture2D" uid="uid://f20qsuv8xbih" path="res://src/Managment/handsome-young-male-secretary-6473719.webp" id="3_o8lbm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jq2tr"]
+size = Vector3(1.885, 3.225, 2.82)
+
+[node name="Boss" unique_id=1127437594 instance=ExtResource("1_kwaja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.2658606)
+script = ExtResource("2_o8lbm")
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="2" unique_id=1184348038]
+transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0, 0)
+axis = 1
+texture = ExtResource("3_o8lbm")
+
+[node name="Area3D" type="Area3D" parent="." index="3" unique_id=1818112258]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1384029151]
+shape = SubResource("BoxShape3D_jq2tr")
+
+[connection signal="area_entered" from="Area3D" to="." method="_damage_box_hit"]

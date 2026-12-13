@@ -6,6 +6,7 @@
 [sub_resource type="Curve3D" id="Curve3D_lp3p6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
+size = Vector3(0.495, 1, 0.795)
 
 [node name="Enemy" type="Path3D" unique_id=1729228558]
 curve = SubResource("Curve3D_lp3p6")
@@ -21,6 +22,6 @@ collision_mask = 2
 shape = SubResource("BoxShape3D_2m7an")
 
 [node name="Basic Enemy - pose export_001" parent="PathFollow3D" unique_id=1587185786 instance=ExtResource("2_jkxmc")]
-transform = Transform3D(1.91, 2.8112284e-09, -1.5790873e-07, 1.5932682e-07, -0.067355834, 1.8903649, -4.204735e-09, -1.2752223, -0.09984698, 0, 0.027414143, 1.7391201)
+transform = Transform3D(-1.151, 1.00714196e-07, 0, -9.096061e-09, -0.034909125, 1.0974938, 1.7355796e-07, 0.66608584, 0.057518933, 0, 0, 0)
 
 [connection signal="area_entered" from="PathFollow3D/Area3D" to="." method="_on_area_3d_area_entered"]
