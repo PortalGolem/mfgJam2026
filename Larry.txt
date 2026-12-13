@@ -1,11 +1,30 @@
-"HEY.
-"whats up LOSER.
-"you might be wondering, wheres the game?
-"this game SUCKS.
-"or, damn, these guys really did nothing for a week
-"and
-"uhhhhh
+"Hi Chiron, what a nice coincidence that I get to meet you today.
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"… Likewise
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"Have you been doing well? How has everyone in Camp-14X been doing.
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"Yes, and we are alright.
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"Remember all the fun times we would have? Me and you, making shit, messing with the camps of UFE forces and--
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"Cut out the bullshit, Aikla
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"We arent even close to being friends anymore. To think that you of all people wouldve joined them.
+"Chiron… You don’t understand. You know what they would’ve done if I refused.
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"You had a choice.
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"And now again, you have another choice. Let me through.
+"You know I can’t do that.
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"Just as I thought
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"Please Chiron... Leave. I don’t want to do this.
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"No.
+*res://assets/GUI/Portraits/Chiron_Portrait.png*R
+"…
+*res://assets/GUI/Portraits/Aikla_Portrait.png*L
+"I’m sorry.
 "...
-"yeah I dont really have anything to say 
-"The person who wrote this must've done it at 5 am four hours before the projects are due ahahaha.....
-"this game was meant to be good i swaer

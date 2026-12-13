@@ -754,8 +754,43 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("6_yitmd")
 
+[node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue" unique_id=1198241214]
+custom_minimum_size = Vector2(360, 450)
+custom_maximum_size = Vector2(360, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -446.0
+offset_top = 90.0
+offset_right = -86.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5
+stretch_mode = 2
+
+[node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue" unique_id=1201835413]
+custom_minimum_size = Vector2(360, 450)
+custom_maximum_size = Vector2(360, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 106.0
+offset_top = 90.0
+offset_right = 466.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 5
+stretch_mode = 2
+
 [node name="Box" type="Panel" parent="GUI/Dialogue" unique_id=33086592]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -769,40 +804,6 @@ offset_bottom = -71.00049
 grow_horizontal = 2
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-
-[node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1198241214]
-custom_minimum_size = Vector2(360, 450)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -491.0
-offset_top = -325.49976
-offset_right = -91.0
-offset_bottom = 124.500244
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 5
-stretch_mode = 2
-
-[node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1201835413]
-custom_minimum_size = Vector2(360, 450)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 9.0
-offset_top = -325.49976
-offset_right = 409.0
-offset_bottom = 124.500244
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 5
-stretch_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="GUI/Dialogue/Box" unique_id=299537453]
 custom_maximum_size = Vector2(465.665, 93.49)

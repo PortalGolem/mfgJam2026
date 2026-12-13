@@ -13,8 +13,8 @@ var character_left = ""
 var character_right = ""
 ##FALSE IS LEFT TRUE IS RIGHT
 var highlight = false
-@onready var character_left_portrait:TextureRect = $Box/LeftPortrait
-@onready var character_right_portrait:TextureRect = $Box/RightPortrait
+@onready var character_left_portrait:TextureRect = $LeftPortrait
+@onready var character_right_portrait:TextureRect = $RightPortrait
 
 var page = 0
 
