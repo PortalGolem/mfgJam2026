@@ -21,6 +21,8 @@ var boss = preload("res://src/Objects/Bosses/Stage1Boss.tscn")
 
 func _ready() -> void:
 	AudioUtil.play_music(AudioUtil.TRACK.STAGE_1)
+	sceneManager.queue_start_dialogue("res://intro.txt", -1)
+	
 	
 	var timer = 0
 	
