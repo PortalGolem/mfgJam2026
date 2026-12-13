@@ -2,21 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dskqkh6dsy5yd" path="res://assets/Models/Chiron/Chiron.glb" id="1_jbxsq"]
 [ext_resource type="Texture2D" uid="uid://uo0gvm8eomhl" path="res://assets/Models/Chiron/Chiron_color.png" id="2_jych6"]
-[ext_resource type="Texture2D" uid="uid://bnlx4gyyk7bex" path="res://assets/Models/Chiron/Chiron_emission.png" id="3_v674t"]
-[ext_resource type="Texture2D" uid="uid://7tplmn6vala1" path="res://assets/Models/Chiron/Chiron_metallic.png" id="4_nyxm2"]
-[ext_resource type="Texture2D" uid="uid://qf6x0c60rte7" path="res://assets/Models/Chiron/Chiron_roughness.png" id="5_63roy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_liwc4"]
 cull_mode = 2
+shading_mode = 0
 albedo_texture = ExtResource("2_jych6")
-metallic = 1.0
-metallic_texture = ExtResource("4_nyxm2")
-roughness_texture = ExtResource("5_63roy")
-emission_enabled = true
-emission_energy_multiplier = 0.0
-emission_texture = ExtResource("3_v674t")
 
 [node name="Chiron - glb export" unique_id=1356281798 instance=ExtResource("1_jbxsq")]
 
-[node name="Chiron" parent="." index="0" unique_id=71527014]
+[node name="Chiron" parent="." index="0" unique_id=1180458648]
 surface_material_override/0 = SubResource("StandardMaterial3D_liwc4")
