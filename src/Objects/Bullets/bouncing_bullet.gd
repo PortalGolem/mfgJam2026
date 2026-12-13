@@ -3,7 +3,7 @@ extends Bullet
 var bounceSound = preload("res://assets/Boing.mp3")
 
 ##two gets added for the two redundant bounces at the creation of a bullet
-var bounces_max = 3 + 2
+var bounces_max = 3
 var bounces = 0
 var prev_x_velocity = 0
 var prev_z_velocity = 0
@@ -38,11 +38,11 @@ func _physics_process(delta: float) -> void:
 	if sign(prev_x_velocity) != sign(velocity.x):
 		bounces += 1
 		prev_x_velocity = velocity.x
-		AudioUtil.play_sound(bounceSound)
+		#AudioUtil.play_sound(bounceSound)
 	if sign(prev_z_velocity) != sign(velocity.z):
 		bounces += 1
 		prev_z_velocity = velocity.z
-		AudioUtil.play_sound(bounceSound)
+		#AudioUtil.play_sound(bounceSound)
 	
 	global_position += velocity * delta
 	

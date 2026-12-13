@@ -240,7 +240,7 @@ func bullet_line(position, number_of_bullets, width_of_bullet , i):
 
 
 func _on_hurt_box_hit_power_block() -> void:
-	blood_meter += 5
+	blood_meter += 1
 	if blood_meter > blood_tick and not setUpTerminal:
 		setUpTerminal = true
 		terminal._blood_ready()

@@ -2,7 +2,7 @@ extends Path3D
 
 signal die
 var idNum:int
-var hp = 3
+@export var hp = 1
 var score = 50
 
 var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn"), preload("res://src/Objects/Enemies/Power Blocks/ScoreBlock.tscn")]
@@ -26,7 +26,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	hp -= 1
 	area.queue_free()
 	
-	if hp > 0:
+	if hp < 0:
 		die.emit(idNum)
 		self.queue_free()
 		
