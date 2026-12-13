@@ -5,7 +5,7 @@ var score = 0
 var total_score = score + cumulative_score
 
 #multipliers!
-var lives = 0
+var lives = 3
 
 signal emit_score(score, cumulative_score, total_score, lives)
 
@@ -27,6 +27,3 @@ func _physics_process(delta: float) -> void:
 func add_score(score_to_add):
 	score += score_to_add
 	emit_score.emit(score, cumulative_score, total_score, lives)
-	
-	
-	

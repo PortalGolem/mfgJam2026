@@ -5,9 +5,9 @@ var score:int = 0
 func _ready():
 	ScoreMan.emit_score.connect(Stella)
 
-func Stella(_score, cumulative, total):
+func Stella(_score, cumulative, total, lives):
 	score = total
-	text = "[i] SCORE: " + str(score) + "
+	text = "[i] SCORE: " + str(total) + "
 	\n
 	LIVES: <3 <3 <3
 	\n

@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://c2gh5vpc2qf5l" path="res://src/GUI/stage_cards.gd" id="11_58wxf"]
 [ext_resource type="Texture2D" uid="uid://c7vnjwjw03yab" path="res://icon.svg" id="13_akkic"]
 [ext_resource type="Script" uid="uid://ck5mkuy0smxu1" path="res://src/GUI/stage_clear.gd" id="13_e847j"]
+[ext_resource type="Script" uid="uid://c2idi0rahn2u" path="res://src/GUI/crank.gd" id="15_nv3bs"]
+[ext_resource type="Texture2D" uid="uid://civ5c13vwc4yv" path="res://src/GUI/CRANK.png" id="16_x5icp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
@@ -26,6 +28,9 @@ bg_color = Color(0, 0, 0, 0)
 border_width_left = 420
 border_width_right = 420
 border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_37okk"]
+size = Vector2(384, 384)
 
 [sub_resource type="Environment" id="Environment_alv7v"]
 background_mode = 1
@@ -50,9 +55,6 @@ shading_mode = 0
 [sub_resource type="PlaneMesh" id="PlaneMesh_pji83"]
 material = SubResource("StandardMaterial3D_fdvkn")
 size = Vector2(0.3, 0.3)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_37okk"]
-size = Vector2(384, 384)
 
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
@@ -222,6 +224,10 @@ text = "[i] SCORE: 12030203102
 
  BOMBS: 5"
 script = ExtResource("9_3l1wx")
+
+[node name="Sprite2D" type="Sprite2D" parent="GUI/HUD/Panel/Right" unique_id=1339458335]
+position = Vector2(1710, 829)
+texture = SubResource("PlaceholderTexture2D_37okk")
 
 [node name="HealthBar" parent="GUI/HUD/Panel" unique_id=1923926020 instance=ExtResource("8_rasx6")]
 layout_mode = 1
@@ -396,6 +402,36 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="CRANK" type="Control" parent="GUI" unique_id=193457718]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2070.985
+offset_top = -20.0
+offset_right = 2110.985
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_nv3bs")
+
+[node name="TextureRect" type="TextureRect" parent="GUI/CRANK" unique_id=724139793]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_x5icp")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2108441359]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.6731777, 0)
 environment = SubResource("Environment_alv7v")
@@ -413,6 +449,4 @@ speed_scale = 2.01
 process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1339458335]
-position = Vector2(1710, 829)
-texture = SubResource("PlaceholderTexture2D_37okk")
+[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]

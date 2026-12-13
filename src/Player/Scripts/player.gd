@@ -5,6 +5,7 @@ var CRANK = 6
 var CRANK_MAX = 10
 var CRANK_ELEVEN = false
 
+
 @export var blood_meter = 0
 var blood_tick = 10
 var terminaled = false
