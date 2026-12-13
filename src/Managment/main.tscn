@@ -505,14 +505,14 @@ scale = Vector2(1.667, 1.667)
 [node name="Polygon2Dleft" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=350583623]
 position = Vector2(-126, -328)
 color = Color(0.28235295, 0.84313726, 1, 1)
-polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
+polygon = PackedVector2Array(0, 425, 252, 231, 252, 652, 0, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="Polygon2D2left" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=466003635]
 position = Vector2(126, 328)
 rotation = -3.1415925
 color = Color(1, 0.28235295, 0.67058825, 1)
-polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
+polygon = PackedVector2Array(0, 425, 252, 231, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=1483344323]
