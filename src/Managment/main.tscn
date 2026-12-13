@@ -14,7 +14,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
-shader_parameter/pixel_size = 6
+shader_parameter/pixel_size = 4
 shader_parameter/screen_size = Vector2(1920, 1080)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jq2tr"]
@@ -308,6 +308,16 @@ grow_vertical = 2
 [node name="RichTextLabel" type="RichTextLabel" parent="GUI/Dialogue/Box/MarginContainer" unique_id=278413882]
 layout_mode = 2
 text = "dhijofdsdlhklaewof;sjldb,sglewop;jlfa,sdl;jaewkl,nsdfvl;ewjln,sdflv;jn,eslfdvo;jl,nslo;dfjlaen,ldsdfvojsln,slfdvosjln,lfdvosjln,ewkldfvljsnbmewjkllvdfnbmsaejklvfjldnsbmaejkfl"
+
+[node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1198241214]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1067571562]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Pause" type="Control" parent="GUI" unique_id=117346299]
 anchors_preset = 0

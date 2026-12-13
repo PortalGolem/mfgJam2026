@@ -7,12 +7,14 @@ var text_file = "res://example.txt"
 var text_file_current = "res://stupid.txt"
 var text_content = ""
 
-var text = ["WOW I AM SOOOO GAY WHAT", "haiahaihaiiaa", "I DONT LIKE GAYS SO FUUUUCK YOU BITCH."]
+var text = ["WOW I AM SOOOO GAY WHAT", "haiahaihaiiaa"]
 var character = ["res://icon.svg"]
 var character_left = ""
 var character_right = ""
 ##FALSE IS LEFT TRUE IS RIGHT
 var highlight = false
+@onready var character_left_portrait:TextureRect = $Box/LeftPortrait
+@onready var character_right_portrait:TextureRect = $Box/RightPortrait
 
 var page = 0
 
@@ -28,6 +30,7 @@ var in_use = true
 func _ready() -> void:
 	var print = "helloworld"
 	var helloworld = print
+	print(helloworld)
 	pass # Replace with function body.
 
 
@@ -82,6 +85,10 @@ func _physics_process(delta: float) -> void:
 			
 			if character[page][pee+1] == 'L':
 				character_left = shit
+				var image = Image.new()
+				var itex = ImageTexture.new()
+				image.load(character_left)
+				character_left_portrait.texture = Texture2D.new()
 				highlight = false
 			else:
 				character_right = shit
@@ -93,7 +100,7 @@ func _physics_process(delta: float) -> void:
 		var x_right = 10
 		
 		
-		
+		print(character_left)
 		
 		
 		#behaviours on button press
