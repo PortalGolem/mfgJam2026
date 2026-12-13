@@ -14,7 +14,7 @@ func _ready() -> void:
 	AudioUtil.play_music(AudioUtil.TRACK.SCARLET_MOON)
 	# this sets the starting health. All other health and 
 	# damage is controlled by the parent class.
-	maxHealth = 4000
+	maxHealth = 1000
 	# set the timer to 15 to give the player some 
 	# breathing room but avoid wating the full time between attacks
 	poop = 15
@@ -28,9 +28,9 @@ func _physics_process(delta: float) -> void:
 	peepee += delta
 	
 	#  the timer variable is handled for us, you can check its current time and reset it manually
-	if health >= 3500 && health <= 4000:
+	if health >= 500 && health <= 1000:
 		AttackPattern1()
-	if health >= 3000 && health <= 4000:
+	if health >= 0 && health <= 500:
 		AttackPattern2()
 
 func AttackPattern1():
