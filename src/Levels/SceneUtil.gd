@@ -249,7 +249,7 @@ func set_planet_scroll_speed_multiplier(speedMultiplier:float):
 	for i in range(initialPlanetSpeed.size()):
 		currentPlanets[i].speed = speedMultiplier * initialPlanetSpeed[i]
 
-func screen_shake(intensity:float, startTime:float, duration:float, shakeSpeed:float):
+func screen_shake(intensity:float, duration:float = 2, shakeSpeed:float = 0, startTime:float = 0):
 	eventQueue.append(ScreenShake.new())
 	var index = -1
 	eventQueue[index].startTime = startTime
