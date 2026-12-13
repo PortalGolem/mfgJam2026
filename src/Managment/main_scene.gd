@@ -3,7 +3,8 @@ extends Node
 @export var DEBUG_SCENE:int = -1
 
 var scenePaths := [
-	"res://src/Levels/SampleScene.tscn"
+	"res://src/Levels/SampleScene.tscn",
+	"res://src/Levels/Level1.tscn"
 ]
 
 @onready var levelsRoot:Node3D = $Level

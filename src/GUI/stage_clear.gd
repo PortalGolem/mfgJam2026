@@ -1,3 +1,4 @@
+class_name StageClear
 extends Control
 ##CONNEXT A SIGNAL FROM THE LEVEL MAN TO _SET_CARD
 

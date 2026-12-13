@@ -436,7 +436,7 @@ size = Vector2(0.3, 0.3)
 
 [node name="Main" type="Node" unique_id=1990813573]
 script = ExtResource("1_4jcy1")
-DEBUG_SCENE = 0
+DEBUG_SCENE = 1
 
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1033038054]
 layer = -1
@@ -679,7 +679,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("11_56tpt")
 
-[node name="StageClear" type="Control" parent="GUI/HUD" unique_id=1312492255]
+[node name="StageClear" type="Control" parent="GUI/HUD" unique_id=1312492255 groups=["StageClear"]]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -877,6 +877,8 @@ speed_scale = 2.01
 process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")
 
+[node name="Path3D" type="Path3D" parent="." unique_id=876173024]
+
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="Player/Player" method="_on_terminal_finish_level_up"]
-[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/HUD/Panel/Left/Crank_GUI" method="_on_terminal_level_up_complete"]
+[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]
