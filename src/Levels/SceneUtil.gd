@@ -34,6 +34,10 @@ class ScreenShake:
 	var timeSinceLastShake:float
 	var maxShakeSpeed:float
 
+class BossSpawn:
+	extends  Event
+	var sceneFile:PackedScene
+
 class DialogueEvent:
 	extends Event
 	var filePath:String
@@ -79,6 +83,8 @@ func _process(delta: float) -> void:
 				cameraNode.position = cameraInitalPosition
 		elif eventQueue[i] is DialogueEvent:
 			start_dialougue(eventQueue[i].filePath)
+		elif eventQueue[i] is BossSpawn:
+			create_boss(eventQueue[i].sceneFile)
 	eventsToRemove.reverse()
 	for i in eventsToRemove: 
 		eventQueue.remove_at(i)
@@ -244,6 +250,12 @@ func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, 
 
 func _enemy_die(idNumber:int):
 	currentEnemies[idNumber] = null
+
+func queue_create_boss(bossScene:PackedScene, startTime:float):
+	eventQueue.append(BossSpawn.new())
+	var index:int = eventQueue.size()
+	eventQueue[index].sceneFile = bossScene
+	eventQueue[index].startTime = startTime
 
 func create_boss(bossScene:PackedScene):
 	var newBossScene:Boss = bossScene.instantiate()
