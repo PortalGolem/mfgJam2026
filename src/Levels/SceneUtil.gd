@@ -209,7 +209,7 @@ func queue_shoot_at_progress(enemyID:int, bullet:PackedScene, progress:float, sp
 	newAction.direction = direction
 	newAction.offsetTime = timeOffset
 
-func queue_shoot_at_progress_at_player(enemyID:int, bullet:PackedScene, progress:float, speed:float, timeOffset:float):
+func queue_shoot_at_progress_at_player(enemyID:int, bullet:PackedScene, progress:float, speed:float, timeOffset:float = 0):
 	var enemy = currentEnemies[enemyID]
 	
 	if enemy == null:

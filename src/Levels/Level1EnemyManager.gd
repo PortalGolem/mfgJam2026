@@ -10,9 +10,11 @@ extends Node
 
 
 func _ready() -> void:
-	floatyEnemyAttack(1, Vector3(2, 0, -8))
+	floatyEnemyAttack(1, Vector3(.1, 0, 0))
 
 func floatyEnemyAttack(timeOffset:float, position:Vector3):
 	var enemyID:int = sceneManager.create_enemy(sampleEnemy, timeOffset, 3, downPath, position)
 	sceneManager.queue_shoot_at_progress_at_player(enemyID, diamondBullet, .5, 2)
+	for i in range(10):
+		sceneManager.create_enemy(sampleEnemy, timeOffset, 3, downPath, position * i)
 	sceneManager.queue_destroy_enemy(enemyID)
