@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dfxai6mq3sb3r"]
+
+[ext_resource type="PackedScene" uid="uid://bjcgl30fpug6m" path="res://assets/Models/The Strongest Man/StrongMan.glb" id="1_k1px0"]
+[ext_resource type="Texture2D" uid="uid://bl6geyutotmhx" path="res://assets/Models/The Strongest Man/TSMITU_Color.png" id="2_3wxtp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eg6jd"]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("2_3wxtp")
+
+[node name="The Strongest Man In The Universe - pose export" unique_id=1560322125 instance=ExtResource("1_k1px0")]
+
+[node name="BaseMesh_006" parent="." index="0" unique_id=1711411104]
+surface_material_override/0 = SubResource("StandardMaterial3D_eg6jd")
