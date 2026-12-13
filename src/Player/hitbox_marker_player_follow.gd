@@ -6,7 +6,7 @@ extends MeshInstance3D
 var offset:Vector3 = Vector3.ZERO
 
 func _ready() -> void:
-	offset = global_position - player.global_position
+	offset = Vector3(0, global_position.y - player.global_position.y, 0)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if enabled:

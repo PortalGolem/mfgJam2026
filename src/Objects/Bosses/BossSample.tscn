@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://6qlu0c42pw3k"]
+
+[ext_resource type="PackedScene" uid="uid://dnfebam68kagr" path="res://src/Objects/Bosses/boss.tscn" id="1_vbbn5"]
+[ext_resource type="Script" uid="uid://c1murdqnlpfdv" path="res://src/Objects/Bosses/boss_sample.gd" id="2_mvvao"]
+
+[node name="Boss" unique_id=1127437594 instance=ExtResource("1_vbbn5")]
+script = ExtResource("2_mvvao")
