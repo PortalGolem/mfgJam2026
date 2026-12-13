@@ -22,7 +22,7 @@ var speed:float:
 		speed_changed()
 var direction:Vector3:
 	set(value):
-		direction = value
+		direction = value.normalized()
 		direction_changed()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
