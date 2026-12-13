@@ -33,6 +33,7 @@ StarParticles=""
 Player=""
 Dialogue=""
 Manager=""
+StageClear=""
 
 [input]
 

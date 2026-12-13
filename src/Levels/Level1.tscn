@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://sux8r2bmeul1"]
+
+[ext_resource type="Script" uid="uid://cc21mjq0vftqt" path="res://src/Levels/SceneUtil.gd" id="1_duhp8"]
+[ext_resource type="Script" uid="uid://b0jlaw1a8pb6w" path="res://src/Levels/Level1EnemyManager.gd" id="2_duhp8"]
+
+[node name="Level 1" type="Node3D" unique_id=76774732 groups=["Manager"]]
+script = ExtResource("1_duhp8")
+
+[node name="EnemyManager" type="Node" parent="." unique_id=229690244]
+script = ExtResource("2_duhp8")

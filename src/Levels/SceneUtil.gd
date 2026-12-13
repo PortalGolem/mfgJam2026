@@ -11,6 +11,7 @@ class ActionPatern:
 	var speed:float
 	var startTime:float
 	var queueProgress:float
+	var atPlayer:bool
 
 class Enemy:
 	var direction:Vector3
@@ -36,6 +37,8 @@ class DialogueEvent:
 	extends Event
 	var filePath:String
 
+@export var nextScene:String = ""
+
 var currentEnemies:Array[Enemy] = []
 var currentPlanets:Array[Bullet] = []
 var initialPlanetSpeed:Array[float] = []
@@ -49,6 +52,7 @@ var timerPaused:bool
 var eventQueue:Array[Event] = []
 
 var timer:float = 0
+var currentScene:int = 1
 
 func _ready() -> void:
 	starParticles = get_tree().get_nodes_in_group("StarParticles")[0]
@@ -116,7 +120,10 @@ func _physics_process(delta: float) -> void:
 					add_child(bullet)
 					bullet.global_position = enemy.pathFollower.global_position
 					bullet.speed = nextAction.speed
-					bullet.direction = nextAction.direction
+					if nextAction.atPlayer:
+						bullet.direction = get_player_position() - enemy.pathFollower.global_position
+					else :
+						bullet.direction = nextAction.direction
 					enemy.actionQueue.remove_at(0)
 				else:
 					enemy.path.global_position = enemy.pathFollower.global_position
@@ -197,6 +204,21 @@ func queue_shoot_at_progress(enemyID:int, bullet:PackedScene, progress:float, sp
 	newAction.bullet = bullet
 	newAction.direction = direction
 
+func queue_shoot_at_progress_at_player(enemyID:int, bullet:PackedScene, progress:float, speed:float):
+	var enemy = currentEnemies[enemyID]
+	
+	if enemy == null:
+		return
+
+	enemy.actionQueue.append(ActionPatern.new())
+	var newAction:ActionPatern = enemy.actionQueue[-1]
+	
+	newAction.shoot = true
+	newAction.queueProgress = progress
+	newAction.speed = speed
+	newAction.bullet = bullet
+	newAction.atPlayer = true
+
 func enemy_shoot(enemyID:int, bullet:PackedScene, startTime:float, speed:float, direction:Vector3):
 	var enemy = currentEnemies[enemyID]
 	
@@ -218,6 +240,7 @@ func _enemy_die(idNumber:int):
 func create_boss(bossScene:PackedScene):
 	var newBossScene:Boss = bossScene.instantiate()
 	newBossScene.sceneManager = self
+	add_child(newBossScene)
 
 func spawn_bullet_with_speed(bullet:PackedScene, spawnPosition:Vector3, speed:float, direction:Vector3):
 	var newBullet:Bullet = spawn_bullet(bullet, spawnPosition)
@@ -239,8 +262,16 @@ func spawn_planet(planet:PackedScene, spawnPosition:Vector3, speed:float):
 
 func boss_die():
 	# Here is where the code should go for the end of the level.
+	ScoreMan._update_score()
+	var stageClear:StageClear = get_tree().get_first_node_in_group("StageClear")
+	stageClear._set_card(currentScene)
+	stageClear.LARRYLOADTHENEXTSTAGE.connect(load_next_scene)
 	
-	pass
+	
+func load_next_scene():
+	var nextScene:Node = load(nextScene).instantiate()
+	get_parent().add_child(nextScene)
+	queue_free()
 
 func set_background_scroll_speed(newSpeedScale:float):
 	starParticles.speed_scale = newSpeedScale
