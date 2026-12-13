@@ -1,5 +1,6 @@
+"(Z to continue)
 "For the last 50 years, Kepler has been at war with the United Federation of Earth.
-"Atleast, war is what the humans call it. In reality it's a Keplurian genocide.
+"At least, war is what the humans call it. In reality it's a Keplurian genocide.
 "Your people have been exploited and squeezed for as much value as possible. The humans have brought their diseases and worldly desires to your planet.
 "What is left of the Keplurian forces are waning, and it's common knowledge that they won't win.
 "...
@@ -18,4 +19,5 @@
 "(X to FOCUS)
 "(Gain BLOOD GAUGE by collecting ENEMY BLOOD)
 "(TAB to open the TERMINAL when you have enough BLOOD GAUGE)
-"(SPAM KEYS to types IN THE TERMINAL and CRANK IT UP!)
+"(SPAM KEYS to type IN THE TERMINAL)
+"(ENTER to CONFIRM THE TERMINAL and CRANK IT UP!)
