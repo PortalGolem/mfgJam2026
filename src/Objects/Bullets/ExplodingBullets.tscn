@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bq1lnug41mkaq"]
+
+[ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_2wikf"]
+[ext_resource type="Script" uid="uid://b7hoe4bv47d77" path="res://src/Objects/Bullets/exploding_bullets.gd" id="2_ugbqi"]
+
+[node name="Bullet" unique_id=232468880 instance=ExtResource("1_2wikf")]
+script = ExtResource("2_ugbqi")
