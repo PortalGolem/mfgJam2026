@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ce8oy3gtian6g"]
+
+[ext_resource type="PackedScene" uid="uid://vuy6aaw6nivn" path="res://assets/Models/Chiron/Chiron_Posed.glb" id="1_slpmh"]
+[ext_resource type="Texture2D" uid="uid://uo0gvm8eomhl" path="res://assets/Models/Chiron/Chiron_color.png" id="2_jlt0h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7jf7"]
+shading_mode = 0
+albedo_texture = ExtResource("2_jlt0h")
+
+[node name="Chiron - pose export_001" unique_id=1131369874 instance=ExtResource("1_slpmh")]
+
+[node name="FLOW-AR 48_004" parent="." index="0" unique_id=1229409865]
+surface_material_override/0 = SubResource("StandardMaterial3D_e7jf7")

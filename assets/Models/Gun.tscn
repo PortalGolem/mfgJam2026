@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://gicg4ql82w6h"]
+
+[ext_resource type="PackedScene" uid="uid://jbf3gqs3d4oy" path="res://assets/Models/Chiron/Gun/Gun.glb" id="1_8v80a"]
+[ext_resource type="Texture2D" uid="uid://c6cfbtqlbn3g" path="res://assets/Models/Chiron/Gun/Gun._Color.png" id="2_mq5ns"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4job"]
+shading_mode = 0
+albedo_texture = ExtResource("2_mq5ns")
+
+[node name="Chiron - pose export" unique_id=1913163246 instance=ExtResource("1_8v80a")]
+
+[node name="Pistol_003" parent="." index="0" unique_id=84773190]
+surface_material_override/0 = SubResource("StandardMaterial3D_c4job")

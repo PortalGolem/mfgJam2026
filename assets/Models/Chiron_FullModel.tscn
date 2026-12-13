@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b4suesf2va1qm"]
+
+[ext_resource type="PackedScene" uid="uid://ce8oy3gtian6g" path="res://assets/Models/Chiron_Posed.tscn" id="1_1yc2f"]
+[ext_resource type="PackedScene" uid="uid://1knq87h78qbk" path="res://assets/Models/Flow-AR.tscn" id="2_02grs"]
+[ext_resource type="PackedScene" uid="uid://gicg4ql82w6h" path="res://assets/Models/Gun.tscn" id="3_02grs"]
+
+[node name="ChironFullModel" type="Node2D" unique_id=140795328]
+
+[node name="Chiron - pose export_001" parent="." unique_id=1131369874 instance=ExtResource("1_1yc2f")]
+
+[node name="Chiron - glb export" parent="." unique_id=215294596 instance=ExtResource("2_02grs")]
+transform = Transform3D(1, 0, 0, 0, 0.976882, -0.21377929, 0, 0.21377929, 0.976882, 0, 0.092475176, -0.31241608)
+
+[node name="Chiron - pose export" parent="." unique_id=1913163246 instance=ExtResource("3_02grs")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.02215457, 0.850321, 0.64550066)
+
+[node name="Chiron - pose export2" parent="." unique_id=609552378 instance=ExtResource("3_02grs")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.7223651, 0.850321, 0.64550066)

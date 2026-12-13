@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://1knq87h78qbk"]
+
+[ext_resource type="PackedScene" uid="uid://d2pdlrrfil5ok" path="res://assets/Models/Chiron/Flow-AR/Flow-AR.glb" id="1_c4job"]
+[ext_resource type="Texture2D" uid="uid://bqaaf21cv1jgd" path="res://assets/Models/Chiron/Flow-AR/Flow-AR_Color.png" id="2_uxwgi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7jf7"]
+shading_mode = 0
+albedo_texture = ExtResource("2_uxwgi")
+
+[node name="Chiron - glb export" unique_id=215294596 instance=ExtResource("1_c4job")]
+
+[node name="FLOW-AR 48_003" parent="." index="0" unique_id=378231859]
+surface_material_override/0 = SubResource("StandardMaterial3D_e7jf7")
