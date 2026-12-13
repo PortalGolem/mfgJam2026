@@ -9,6 +9,7 @@ radius = 0.36027998
 [node name="Bullet" type="Area3D" unique_id=180793623]
 monitoring = false
 script = ExtResource("1_2codv")
+leave_border = 10.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1030831065]
 transform = Transform3D(0.985, 0, 0, 0, 0.985, 0, 0, 0, 0.985, 0, 0, 0)

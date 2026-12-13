@@ -2,6 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://dnfebam68kagr" path="res://src/Objects/Bosses/boss.tscn" id="1_vbbn5"]
 [ext_resource type="Script" uid="uid://c1murdqnlpfdv" path="res://src/Objects/Bosses/boss_sample.gd" id="2_mvvao"]
+[ext_resource type="Texture2D" uid="uid://cury4kounfhe5" path="res://assets/ArieTheBoss.png" id="3_mvvao"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37okk"]
+size = Vector3(1.3654785, 5.0429688, 2.126709)
 
 [node name="Boss" unique_id=1127437594 instance=ExtResource("1_vbbn5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3052673, -4.1551504)
 script = ExtResource("2_mvvao")
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="2" unique_id=727893098]
+pixel_size = 0.0025
+axis = 1
+texture = ExtResource("3_mvvao")
+
+[node name="HurtBox" type="Area3D" parent="." index="3" unique_id=1578331093]
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" index="0" unique_id=925422140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0015869141, -2.0214844, -0.012084961)
+shape = SubResource("BoxShape3D_37okk")
+
+[connection signal="area_entered" from="HurtBox" to="." method="_damage_box_hit"]

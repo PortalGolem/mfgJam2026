@@ -1,8 +1,10 @@
 extends Boss
 
-var directionalBullet :PackedScene = preload("res://src/Objects/Bullets/DirectionalBullet.tscn")
+var directionalBullet:PackedScene = preload("res://src/Objects/Bullets/DirectionalBullet.tscn")
+var wavyBullet:PackedScene = preload("res://src/Objects/Bullets/WavyBullets.tscn")
 
 func _ready() -> void:
+	super._ready()
 	# this sets the starting health. All other health and 
 	# damage is controlled by the parent class.
 	maxHealth = 200
@@ -36,12 +38,12 @@ func _process(delta: float) -> void:
 		AttackPattern3()
 
 func AttckPattern1():
+	print("ATTACK")
 	for i in range(20):
-		#sceneManager.spawn_bullet()
-		pass
+		sceneManager.spawn_bullet_with_speed(directionalBullet, Vector3(i - 10, 0, -8), 2, Vector3.BACK)
 
 func AttackPattern2():
-	pass
+	AttckPattern1()
 
 func AttackPattern3():
-	pass
+	AttckPattern1()
