@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bunwdjlv2xr3o"]
+
+[ext_resource type="PackedScene" uid="uid://whqfh4a0jscc" path="res://assets/Models/Aikla/FlameThrower/FlameThrower_Posed.glb" id="1_d66ta"]
+[ext_resource type="Texture2D" uid="uid://cd852ffi8lmjm" path="res://assets/Models/Aikla/FlameThrower/FlameThrower_Color.png" id="2_kbsm3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3d64a"]
+shading_mode = 0
+albedo_texture = ExtResource("2_kbsm3")
+
+[node name="Aikla - pose export" unique_id=1965625874 instance=ExtResource("1_d66ta")]
+
+[node name="FlameThrowerPosed" parent="." index="0" unique_id=812454787]
+surface_material_override/0 = SubResource("StandardMaterial3D_3d64a")

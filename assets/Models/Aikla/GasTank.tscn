@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ffoc3omtfkko"]
+
+[ext_resource type="PackedScene" uid="uid://p2x7il5rcqfg" path="res://assets/Models/Aikla/Gas Tank/GasTank.glb" id="1_jgoij"]
+[ext_resource type="Texture2D" uid="uid://b5am5uqab2gdw" path="res://assets/Models/Aikla/Gas Tank/GasTank_Color.png" id="2_sbqdk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wr30x"]
+shading_mode = 0
+albedo_texture = ExtResource("2_sbqdk")
+
+[node name="Aikla - glb export" unique_id=1758845715 instance=ExtResource("1_jgoij")]
+
+[node name="Gas Tank_001" parent="." index="0" unique_id=72165957]
+surface_material_override/0 = SubResource("StandardMaterial3D_wr30x")
