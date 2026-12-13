@@ -124,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		
 	##SHOOTING##
 	bulletTimer += delta
-	if Shooting == true:
+	if Shooting == true and canmove:
 		if CRANK == 11:
 			if bulletTimer > defaultFireRate/7:
 				bulletTimer = 0
