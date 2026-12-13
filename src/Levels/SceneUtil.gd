@@ -85,6 +85,7 @@ func _process(delta: float) -> void:
 			start_dialougue(eventQueue[i].filePath)
 		elif eventQueue[i] is BossSpawn:
 			create_boss(eventQueue[i].sceneFile)
+			eventsToRemove.append(i)
 	eventsToRemove.reverse()
 	for i in eventsToRemove: 
 		eventQueue.remove_at(i)
