@@ -10,7 +10,8 @@ var sceneManager:SceneUtil
 var health:int = maxHealth:
 	set(value):
 		health = clamp(value, 0, health)
-		healthBar.setHealthPercent(health/maxHealth)
+		if (healthBar != null):
+			healthBar.setHealthPercent(health/maxHealth)
 		if health == 0:
 			die.emit()
 			healthBar.visible = false
@@ -22,9 +23,14 @@ signal die
 
 func _ready() -> void:
 	# set up health bar
+	print("Tried get parent!")
+	print(get_parent().name)
 	healthBar = get_tree().get_nodes_in_group("BossHealthBar")[0]
+
 	healthBar.visible = true
 	health -= 50
 
-func _damage_box_hit():
+func _damage_box_hit(area):
 	health -= 1
+	healthBar = get_tree().get_nodes_in_group("BossHealthBar")[0]
+	area.queue_free()
