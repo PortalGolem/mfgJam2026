@@ -15,11 +15,11 @@ var terminaled = false
 var canmove = true
 @export var speed = 0.2
 @export var defaultFireRate = .07
-var barrel_timer = 0
-var barrelRotation = 0
-var barrel_rotation_tick = 10
-var barrel_Rotation_max = 30
-var bullet_speed = 65
+var barrel_timer = 0.0
+var barrelRotation = 0.0
+var barrel_rotation_tick = 15.0
+var barrel_Rotation_max = 45.0
+var bullet_speed = 65.0
 var bullet_width:float = 0.7
 var big_bullet_timer = 8
 var setUpTerminal := false
@@ -49,6 +49,7 @@ var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#call_deferred("terminal.levelUpComplete.connect", [_on_terminal_finish_level_up])
 	terminal.levelUpComplete.connect(_on_terminal_finish_level_up)
 
 func _input(event: InputEvent) -> void:
@@ -85,6 +86,7 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	print(barrelRotation)
 	var x_to = 0
 	var z_to = 0
 	
@@ -99,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		z_to = speed * stupiddumbvector.y
 		
 		##rotation##
-		var barrel_time = 0.333
+		var barrel_time = 0.1
 		barrel_timer += delta
 		if barrel_timer >= barrel_time:
 			if x_dir == 0:
@@ -107,16 +109,11 @@ func _physics_process(delta: float) -> void:
 					barrelRotation = move_toward(barrelRotation, 0, barrel_rotation_tick)
 			if x_dir == -1:
 				barrelRotation = move_toward(barrelRotation, -barrel_Rotation_max, barrel_rotation_tick)
-			if x_dir == -1:
+			if x_dir == 1:
 				barrelRotation = move_toward(barrelRotation, barrel_Rotation_max, barrel_rotation_tick)
+			barrel_timer = 0.0
+		self.rotation.z = deg_to_rad(barrelRotation)
 		
-		if x_dir == -1:
-			rotation.z = -barrelRotation
-		if x_dir == 1:
-			rotation.z = barrelRotation
-		if x_dir == 0:
-			rotation.z = 0
-			
 	##setting CRANK level##
 	if blood_meter >= blood_tick && terminaled:
 		CRANK += 1

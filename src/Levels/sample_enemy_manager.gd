@@ -10,6 +10,7 @@ extends Node
 func _ready() -> void:
 	for i in range(5):
 		sceneManager.create_enemy(sampleEnemy, i * 5, 1, samplePath, Vector3(i * -2, 0, -5))
+		AudioUtil.play_music(AudioUtil.TRACK.STAGE_1)
 	
 	sceneManager.screen_shake(.01, 2, 4, .001)
 	sceneManager.move_enemy(0, 8, 2, samplePath)

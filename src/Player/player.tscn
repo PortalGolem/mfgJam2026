@@ -52,7 +52,7 @@ script = ExtResource("3_chuli")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57357717, 0)
 
 [node name="Chiron - glb export" parent="." unique_id=1356281798 instance=ExtResource("4_k8bx2")]
-transform = Transform3D(-1.2135596, 7.984679e-08, -3.821371e-15, 0, -3.9923396e-08, -1, -1.0609275e-07, -0.91334087, 4.371139e-08, -0.0016403198, 0, 1.0996599)
+transform = Transform3D(-1.369, 1.2804443e-07, -6.600236e-15, 0, -3.7067256e-08, -1, -2.0671325e-07, -0.848, 4.371139e-08, -0.0016403198, 0, 0.87575316)
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]

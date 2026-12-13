@@ -9,7 +9,7 @@ var unfade_timer = 0
 var unfade_time = 3
 @export var stage_card = 1
 var stage_cards = [preload("res://icon.svg"), preload("res://icon.svg"), preload("res://icon.svg")]
-var on = true
+var on = false
 var check_inputs = false
 var all_done = false
 signal LARRYLOADTHENEXTSTAGE

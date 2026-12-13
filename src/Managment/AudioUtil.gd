@@ -5,10 +5,11 @@ var SFXvolume:float = 0
 var musicVolume:float
 var masterVolume:float
 var currentSounds:Array[int] = []
-enum TRACK {COLD_AS_ICE_DEMO}
+enum TRACK {COLD_AS_ICE_DEMO, STAGE_1}
 
 var music = [
-	preload("res://assets/Music/ColdAsIce.mp3")
+	preload("res://assets/Music/ColdAsIce.mp3"),
+	preload("res://assets/Music/Stage 1.wav")
 ]
 
 var currentMusicID:int
