@@ -502,24 +502,24 @@ grow_vertical = 2
 position = Vector2(210, 540)
 scale = Vector2(1.667, 1.667)
 
-[node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=1483344323]
-scale = Vector2(1.0039841, 1)
-texture = ExtResource("3_g8kuj")
-region_enabled = true
-region_rect = Rect2(0, 0, 251, 648)
-
 [node name="Polygon2Dleft" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=350583623]
 position = Vector2(-126, -328)
-color = Color(1, 0, 0.9500003, 0.6)
+color = Color(0.28235295, 0.84313726, 1, 1)
 polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="Polygon2D2left" type="Polygon2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=466003635]
 position = Vector2(126, 328)
 rotation = -3.1415925
-color = Color(0.4666667, 0, 1, 0.6)
+color = Color(1, 0.28235295, 0.67058825, 1)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="CircuitBoardDrawing26Monochrome" type="Sprite2D" parent="GUI/HUD/Panel/Left/Node2D" unique_id=1483344323]
+scale = Vector2(1.0039841, 0.99999994)
+texture = ExtResource("3_g8kuj")
+region_enabled = true
+region_rect = Rect2(0, 0, 251, 648)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GUI/HUD/Panel/Left" unique_id=411363939]
 layout_mode = 1
@@ -567,24 +567,24 @@ grow_vertical = 2
 position = Vector2(1710, 540)
 scale = Vector2(1.667, 1.667)
 
-[node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1460656102]
-scale = Vector2(1.0039841, 1)
-texture = ExtResource("3_g8kuj")
-region_enabled = true
-region_rect = Rect2(267.025, 143.04, 251, 648)
-
 [node name="Polygon2Dright" type="Polygon2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1418417991]
 position = Vector2(-126, -327)
-color = Color(0, 1, 0.35000014, 0.6)
+color = Color(0.54901963, 0.28235295, 1, 1)
 polygon = PackedVector2Array(0, 231, 252, 425, 252, 652, 0, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
 
 [node name="Polygon2D2right" type="Polygon2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1428420915]
 position = Vector2(126, 329)
 rotation = -3.1415925
-color = Color(1, 0.36666667, 0, 0.6)
+color = Color(0.28235295, 1, 0.3882353, 1)
 polygon = PackedVector2Array(0, 231, 252, 425, 252.00006, 652, 6.1035156e-05, 652)
 uv = PackedVector2Array(0, 231, 252, 425, 252, 648, 0, 648)
+
+[node name="CircuitBoardDrawing26Monochrome2" type="Sprite2D" parent="GUI/HUD/Panel/Right/Node2D" unique_id=1460656102]
+scale = Vector2(1.0039841, 0.99999994)
+texture = ExtResource("3_g8kuj")
+region_enabled = true
+region_rect = Rect2(267.025, 143.04, 251, 648)
 
 [node name="ScoreDisplay" type="RichTextLabel" parent="GUI/HUD/Panel/Right" unique_id=809910253]
 layout_mode = 1
