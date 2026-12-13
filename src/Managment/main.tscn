@@ -621,6 +621,7 @@ frame_progress = 0.111087285
 layout_mode = 1
 
 [node name="StageCards" type="Control" parent="GUI/HUD" unique_id=1703939607]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -742,6 +743,34 @@ Lives Left = 3
  
 TOTAL = 021381203"
 scroll_active = false
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="GUI/HUD" unique_id=1473783618 groups=["WinScreen"]]
+visible = false
+custom_minimum_size = Vector2(600, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GUI/HUD/Panel2" unique_id=2033845656]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 48
+text = "You Win"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516 groups=["Dialogue"]]

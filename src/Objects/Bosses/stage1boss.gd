@@ -32,6 +32,9 @@ func _physics_process(delta: float) -> void:
 		AttackPattern1()
 	if health >= 0 && health <= 500:
 		AttackPattern2()
+	elif health < 0:
+		get_tree().get_first_node_in_group("WinScreen").visible = true
+		queue_free()
 
 func AttackPattern1():
 	##setup switching between rotating and not rotating

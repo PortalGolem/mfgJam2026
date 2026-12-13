@@ -1,6 +1,7 @@
 extends AudioStreamPlayer
 
 var audioStream:AudioStreamPlaybackPolyphonic
+var musicAudioStream:AudioStreamPlaybackPolyphonic
 var SFXvolume:float = 0
 var musicVolume:float
 var masterVolume:float
@@ -27,6 +28,7 @@ func set_master_volume(volume:float):
 func _ready() -> void:
 	max_polyphony = 20
 	audioStream = get_stream_playback()
+	
 
 func play_sound(audioClip:AudioStream):
 	currentSounds.append(audioStream.play_stream(audioClip, 0, SFXvolume))
@@ -38,6 +40,7 @@ func stop_all_sounds():
 # Handle music managment here because we don't need anything verbose right now
 
 func play_music(trackName:TRACK):
+	musicAudioStream = get_child(0).get_stream_playback()
 	if currentMusicID != audioStream.INVALID_ID:
-		audioStream.stop_stream(currentMusicID)
-	currentMusicID = audioStream.play_stream(music[trackName], 0, musicVolume)
+		musicAudioStream.stop_stream(currentMusicID)
+	currentMusicID = musicAudioStream.play_stream(music[trackName], 0, musicVolume)

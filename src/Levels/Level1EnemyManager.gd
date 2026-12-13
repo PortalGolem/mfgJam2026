@@ -21,7 +21,7 @@ var boss = preload("res://src/Objects/Bosses/Stage1Boss.tscn")
 
 func _ready() -> void:
 	AudioUtil.play_music(AudioUtil.TRACK.STAGE_1)
-	sceneManager.queue_start_dialogue("res://intro.txt", -1)
+	sceneManager.queue_start_dialogue("res://intro.txt", 0)
 	
 	
 	var timer = 0
@@ -125,5 +125,5 @@ func bouncyBulletEnemy(time, enemytype, speed, path, position, bullspeed = 4, pr
 		for i in range(number_of_bull):
 			if i > 0:
 				time_bull = 0
-			sceneManager.queue_shoot_at_progress(enemyID, bouncingBullet, prog, bullspeed, Vector3(cos((i * PI)/(number_of_bull/2)), 0, sin(i * PI/(number_of_bull/2))), time_bull)
+			sceneManager.queue_shoot_at_progress(enemyID, bouncingBullet, prog, bullspeed, Vector3(cos((i * PI)/(float(number_of_bull)/float(2))), 0, sin(i * PI/(number_of_bull/2))), time_bull)
 		return enemyID

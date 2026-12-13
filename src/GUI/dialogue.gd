@@ -43,8 +43,9 @@ func _physics_process(delta: float) -> void:
 		text_file_current = text_file
 		text_content = FileAccess.open(text_file_current, FileAccess.READ)
 		text = []
+		page = 0
 		character = []
-		$Box.visible = true
+		visible = true
 		in_use = true
 		
 		var poop = 0
@@ -116,7 +117,7 @@ func _physics_process(delta: float) -> void:
 					page += 1
 					char = 0
 				else:
-					$Box.visible = false
+					visible = false
 					dialogueFinished.emit()
 	
 	

@@ -5,7 +5,16 @@
 [sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_hd1bw"]
 polyphony = 128
 
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_mmjil"]
+
 [node name="AudioUtil" type="AudioStreamPlayer" unique_id=167968506]
 stream = SubResource("AudioStreamPolyphonic_hd1bw")
 autoplay = true
+max_polyphony = 2
 script = ExtResource("1_mmjil")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=318845143]
+stream = SubResource("AudioStreamPolyphonic_mmjil")
+volume_db = 0.035
+autoplay = true
+max_polyphony = 2

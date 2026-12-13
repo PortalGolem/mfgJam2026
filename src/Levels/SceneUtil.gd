@@ -66,6 +66,7 @@ func _ready() -> void:
 	cameraNode = get_viewport().get_camera_3d() 
 	cameraInitalPosition = cameraNode.position
 	timer = 0
+	dialogueManager.dialogueFinished.connect(end_dialougue)
 
 func _process(delta: float) -> void:
 	var eventsToRemove:Array[int] = []
@@ -319,7 +320,8 @@ func start_dialougue(dialoguePath:String):
 	timerPaused = true
 	player.get_child(1).invincibilityStatus = true
 	dialogueManager.text_file = dialoguePath
-	dialogueManager.dialogueFinished.connect(end_dialougue)
+	
+	
 
 func end_dialougue():
 	timerPaused = false
