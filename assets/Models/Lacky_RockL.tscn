@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://6yc074rmhq0d" path="res://assets/Models/Lacky/Lacky_Emission.png" id="3_laer5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swxmk"]
+albedo_color = Color(2.2794397, 2.2794397, 2.2794397, 1)
 albedo_texture = ExtResource("2_tdt7i")
 emission_enabled = true
 emission_energy_multiplier = 3.0
