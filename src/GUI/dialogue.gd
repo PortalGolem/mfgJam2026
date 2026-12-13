@@ -18,6 +18,8 @@ var highlight = false
 
 var page = 0
 
+signal dialogueFinished
+
 
 var char = 0
 var char_spd = 0.3
@@ -115,6 +117,7 @@ func _physics_process(delta: float) -> void:
 					char = 0
 				else:
 					$Box.visible = false
+					dialogueFinished.emit()
 	
 	
 	

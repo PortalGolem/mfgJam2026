@@ -304,6 +304,7 @@ func start_dialougue(dialoguePath:String):
 	timerPaused = true
 	player.get_child(1).invincibilityStatus = true
 	dialogueManager.text_file = dialoguePath
+	dialogueManager.dialogueFinished.connect(end_dialougue)
 
 func end_dialougue():
 	timerPaused = false
