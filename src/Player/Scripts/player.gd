@@ -1,7 +1,7 @@
 class_name Player
 extends Node3D
 
-var CRANK = 6
+var CRANK = 1
 var CRANK_MAX = 10
 var CRANK_ELEVEN = false
 
@@ -211,7 +211,7 @@ func bullet_line(position, number_of_bullets, width_of_bullet , i):
 
 
 func _on_hurt_box_hit_power_block() -> void:
-	blood_meter += 1
+	blood_meter += 5
 	if blood_meter > blood_tick and not setUpTerminal:
 		setUpTerminal = true
 		terminal._blood_ready()

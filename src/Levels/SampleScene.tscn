@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cc21mjq0vftqt" path="res://src/Levels/SceneUtil.gd" id="1_dwn1d"]
 [ext_resource type="Script" uid="uid://d35crk45ybdxv" path="res://src/Levels/sample_enemy_manager.gd" id="2_dwn1d"]
 
-[node name="SampleScene" type="Node3D" unique_id=76774732]
+[node name="SampleScene" type="Node3D" unique_id=76774732 groups=["Manager"]]
 script = ExtResource("1_dwn1d")
 
 [node name="SampleEnemyManager" type="Node" parent="." unique_id=229690244]
