@@ -3,18 +3,20 @@ extends Node3D
 
 var sceneManager:SceneUtil
 @onready var animationTree:AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
-@export var maxHealth:int = 100:
+
+var health:int = 100:
 	set(value):
-		maxHealth = value
-		health = value
-var health:int = maxHealth:
-	set(value):
-		health = clamp(value, 0, health)
+		health = clamp(value, 0, maxHealth)
 		if (healthBar != null):
-			healthBar.setHealthPercent(health/maxHealth)
+			print(maxHealth)
+			healthBar.setHealthPercent(float(health)/float(maxHealth))
 		if health == 0:
 			die.emit()
 			healthBar.visible = false
+@export var maxHealth:int = 100:
+	set(value):
+		maxHealth = value
+		health =  maxHealth
 			
 var timer:int = 0
 var healthBar:BossHealthBar
@@ -28,9 +30,7 @@ func _ready() -> void:
 	healthBar = get_tree().get_nodes_in_group("BossHealthBar")[0]
 
 	healthBar.visible = true
-	health -= 50
 
 func _damage_box_hit(area):
 	health -= 1
-	healthBar = get_tree().get_nodes_in_group("BossHealthBar")[0]
 	area.queue_free()

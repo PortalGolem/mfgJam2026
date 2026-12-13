@@ -4,6 +4,7 @@ var directionalBullet:PackedScene = preload("res://src/Objects/Bullets/Direction
 var wavyBullet:PackedScene = preload("res://src/Objects/Bullets/WavyBullets.tscn")
 
 func _ready() -> void:
+	super._ready()
 	# this sets the starting health. All other health and 
 	# damage is controlled by the parent class.
 	maxHealth = 200

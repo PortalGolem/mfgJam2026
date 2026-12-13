@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://6pimxxkumswc" path="res://src/Managment/main_scene.gd" id="1_4jcy1"]
 [ext_resource type="PackedScene" uid="uid://b1qsf2tqexwy" path="res://src/Player/player.tscn" id="2_kkr81"]
-[ext_resource type="PackedScene" uid="uid://dnfebam68kagr" path="res://src/Objects/Bosses/boss.tscn" id="3_2csjw"]
 [ext_resource type="Texture2D" uid="uid://dkpogf32kjm2k" path="res://assets/GUI/circuit_board_drawing_26_monochrome_white.png" id="3_g8kuj"]
 [ext_resource type="FontFile" uid="uid://by8a3efapq1vb" path="res://assets/GUI/Fonts/DeltaBlock-Regular.ttf" id="4_iwjip"]
 [ext_resource type="PackedScene" uid="uid://vxn4onec7puu" path="res://src/GUI/terminal.tscn" id="5_orcbp"]
@@ -458,8 +457,6 @@ color = Color(0.998, 0.998, 1.002, 0)
 
 [node name="Enemies" type="Node3D" parent="." unique_id=1056922262]
 
-[node name="Boss" parent="Enemies" unique_id=1127437594 instance=ExtResource("3_2csjw")]
-
 [node name="Player" type="Node3D" parent="." unique_id=1352516445]
 
 [node name="Player" parent="Player" unique_id=930232710 instance=ExtResource("2_kkr81")]
@@ -756,7 +753,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("6_yitmd")
 
 [node name="Box" type="Panel" parent="GUI/Dialogue" unique_id=33086592]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -772,7 +768,7 @@ grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="LeftPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1198241214]
-custom_minimum_size = Vector2(400, 400)
+custom_minimum_size = Vector2(360, 450)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -780,16 +776,16 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -491.0
-offset_top = -275.5
+offset_top = -325.49976
 offset_right = -91.0
-offset_bottom = 124.5
+offset_bottom = 124.500244
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 5
 stretch_mode = 2
 
 [node name="RightPortrait" type="TextureRect" parent="GUI/Dialogue/Box" unique_id=1201835413]
-custom_minimum_size = Vector2(400, 400)
+custom_minimum_size = Vector2(360, 450)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -797,9 +793,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 9.0
-offset_top = -275.5
+offset_top = -325.49976
 offset_right = 409.0
-offset_bottom = 124.5
+offset_bottom = 124.500244
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 5
