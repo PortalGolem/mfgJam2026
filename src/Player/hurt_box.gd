@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 			invincibilityTimer = 0
 			health -= 1
 			hit.emit(health)
+			ScoreMan.lives = health
 			
 			gone_timer = gone_time
 			
