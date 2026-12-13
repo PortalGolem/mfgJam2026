@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://denbru2vx5skk"]
+
+[ext_resource type="PackedScene" uid="uid://dtmrcumw0ewn3" path="res://assets/Models/Shiva/Shiva.glb" id="1_x2gxk"]
+[ext_resource type="Texture2D" uid="uid://dr63tw7kg5j03" path="res://assets/Models/Shiva/Shiva_color.png" id="2_y4ec6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxc5n"]
+shading_mode = 0
+albedo_texture = ExtResource("2_y4ec6")
+
+[node name="Shiva - glb export" unique_id=1374941972 instance=ExtResource("1_x2gxk")]
+
+[node name="Shiva" parent="." index="0" unique_id=1458884556]
+surface_material_override/0 = SubResource("StandardMaterial3D_uxc5n")

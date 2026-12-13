@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	# do death/damage here. This is called when hit by a bullet.
 	hp -= 1
+	area.queue_free()
 	
 	if hp > 0:
 		die.emit(idNum)

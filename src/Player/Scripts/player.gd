@@ -21,6 +21,7 @@ var barrel_rotation_tick = 15.0
 var barrel_Rotation_max = 45.0
 var bullet_speed = 65.0
 var bullet_width:float = 0.7
+var dia_bullet_timer = 3
 var big_bullet_timer = 8
 var setUpTerminal := false
 
@@ -45,6 +46,7 @@ var bulletTimer:float = 0
 
 var Shooting = false
 var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
+var dia_bullet:PackedScene = preload("res://src/Objects/Bullets/player_bullet_diamond.tscn")
 @onready var terminal:Terminal = $"../../GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal"
 
 func _input(event: InputEvent) -> void:
@@ -120,9 +122,20 @@ func _physics_process(delta: float) -> void:
 	else:
 		CRANK = clamp(CRANK, 0, CRANK_MAX)
 		
-		##SHOOTING##
-		bulletTimer += delta
-		if Shooting == true:
+	##SHOOTING##
+	bulletTimer += delta
+	if Shooting == true:
+		if CRANK == 11:
+			if bulletTimer > defaultFireRate/7:
+				bulletTimer = 0
+				for i in 15:
+					var newBullet:Bullet = bullet.instantiate()
+					newBullet.direction = Vector3(0, 0, -1) * basis
+					newBullet.position = bullet_line(position, 15, bullet_width-0.5, i) + newBullet.direction
+					newBullet.speed = bullet_speed
+					get_parent_node_3d().add_child(newBullet)
+			
+		else:
 			if CRANK <= 4:
 				if bulletTimer > defaultFireRate:
 					bulletTimer = 0
@@ -173,8 +186,33 @@ func _physics_process(delta: float) -> void:
 							get_parent_node_3d().add_child(newBullet)
 						else:
 							big_bullet_timer -= 1
-					
-		pass
+					if CRANK >= 7:
+						var big_bullet_speed = 35
+						if big_bullet_timer == 2:
+							var newBullet:Bullet = bullet.instantiate()
+							newBullet.direction = Vector3(0, 0, -1) * basis
+							newBullet.position = position + newBullet.direction
+							newBullet.speed = bullet_speed/2
+							newBullet.scale_object_local(Vector3(2, 1, 2))
+							get_parent_node_3d().add_child(newBullet)
+							
+						if CRANK >= 8:
+							var dia_bullet_speed = 20
+							var dia_bullet_time = 1
+							var dia_bullets = CRANK - 7
+							if CRANK == 10:
+								dia_bullets = 5
+							if dia_bullet_timer == 0:
+								for i in dia_bullets:
+									var newBullet:Bullet = dia_bullet.instantiate()
+									newBullet.direction = Vector3(0, 0, -1) * basis
+									newBullet.position = bullet_line(position, dia_bullets, bullet_width, i) + newBullet.direction
+									newBullet.speed = dia_bullet_speed
+									dia_bullet_timer = dia_bullet_time
+									get_parent_node_3d().add_child(newBullet)
+							else:
+								dia_bullet_timer -= 1
+						
 	
 	if focus == true:
 		x_to /= 2
@@ -198,7 +236,7 @@ func _on_hurt_box_hit(newHealth: int) -> void:
 		position = Vector3(0, 0, 6.5)
 		
 func bullet_line(position, number_of_bullets, width_of_bullet , i):
-	return Vector3(position.x - (((number_of_bullets-1) * bullet_width)/2) + (i * bullet_width), position.y, position.z)
+	return Vector3(position.x - (((number_of_bullets-1) * width_of_bullet)/2) + (i * width_of_bullet), position.y, position.z)
 
 
 func _on_hurt_box_hit_power_block() -> void:

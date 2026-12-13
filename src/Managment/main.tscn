@@ -8,12 +8,25 @@
 [ext_resource type="PackedScene" uid="uid://vxn4onec7puu" path="res://src/GUI/terminal.tscn" id="5_orcbp"]
 [ext_resource type="FontFile" uid="uid://b34mkwl2feqbq" path="res://assets/GUI/Fonts/DeltaBlock-Italic.ttf" id="5_yitmd"]
 [ext_resource type="Script" uid="uid://djlhj0g3gscx4" path="res://src/GUI/dialogue.gd" id="6_yitmd"]
+[ext_resource type="Texture2D" uid="uid://dpobnwas2t8gd" path="res://assets/GUI/Crank/Forward/IMG_2232.png" id="7_0mvc1"]
+[ext_resource type="Texture2D" uid="uid://cihc1kddm784e" path="res://assets/GUI/Crank/Backwards/IMG_2239.png" id="7_4dlwx"]
+[ext_resource type="Texture2D" uid="uid://88xa2jhllt0n" path="res://assets/GUI/Crank/Backwards/IMG_2240.png" id="8_4t017"]
+[ext_resource type="Texture2D" uid="uid://bmwgl7lhre2m7" path="res://assets/GUI/Crank/Forward/IMG_2233.png" id="8_esc7p"]
 [ext_resource type="Shader" uid="uid://kg721raiurol" path="res://src/Materials/Pixelization.gdshader" id="8_orcbp"]
 [ext_resource type="PackedScene" uid="uid://bmnjexn6j4lo7" path="res://src/GUI/boss_health_bar.tscn" id="8_rasx6"]
 [ext_resource type="Script" uid="uid://bm2ywalt3pu42" path="res://src/GUI/score_display.gd" id="9_3l1wx"]
+[ext_resource type="Texture2D" uid="uid://cp43ltbg3ikar" path="res://assets/GUI/Crank/Forward/IMG_2234.png" id="9_bvhka"]
+[ext_resource type="Texture2D" uid="uid://id5i2m18c8mc" path="res://assets/GUI/Crank/Backwards/IMG_2241.png" id="9_uji25"]
+[ext_resource type="Texture2D" uid="uid://c7tnh7wup8guc" path="res://assets/GUI/Crank/Forward/IMG_2235.png" id="10_0xvh8"]
+[ext_resource type="Texture2D" uid="uid://bwop75ebmh20h" path="res://assets/GUI/Crank/Backwards/IMG_2242.png" id="10_5x3fc"]
 [ext_resource type="Texture2D" uid="uid://bhishwjtaq03u" path="res://assets/KeplerPlanet_Spritesheet.png" id="10_x5icp"]
+[ext_resource type="Texture2D" uid="uid://cgsgy5jd1vra6" path="res://assets/GUI/Crank/Forward/IMG_2236.png" id="11_7p84v"]
 [ext_resource type="Texture2D" uid="uid://donnsr2gtw0bj" path="res://src/GUI/stage_card_test.png" id="11_56tpt"]
 [ext_resource type="Script" uid="uid://c2gh5vpc2qf5l" path="res://src/GUI/stage_cards.gd" id="11_58wxf"]
+[ext_resource type="Texture2D" uid="uid://dcobie5sx8wdk" path="res://assets/GUI/Crank/Backwards/IMG_2243.png" id="11_p5ukw"]
+[ext_resource type="Texture2D" uid="uid://bpw706riwvqy6" path="res://assets/GUI/Crank/Forward/IMG_2237.png" id="12_6ljl2"]
+[ext_resource type="Texture2D" uid="uid://d2nrpk5nsive3" path="res://assets/GUI/Crank/Backwards/IMG_2245.png" id="12_g3cla"]
+[ext_resource type="Script" uid="uid://b4c3n0s7d1fq2" path="res://src/GUI/Crank_GUI.gd" id="13_4t017"]
 [ext_resource type="Texture2D" uid="uid://c7vnjwjw03yab" path="res://icon.svg" id="13_akkic"]
 [ext_resource type="Script" uid="uid://ck5mkuy0smxu1" path="res://src/GUI/stage_clear.gd" id="13_e847j"]
 [ext_resource type="Script" uid="uid://c2idi0rahn2u" path="res://src/GUI/crank.gd" id="15_nv3bs"]
@@ -29,6 +42,50 @@ bg_color = Color(0, 0, 0, 0)
 border_width_left = 420
 border_width_right = 420
 border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kbhuk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_0mvc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_esc7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bvhka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0xvh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_7p84v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6ljl2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4dlwx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4t017")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_uji25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5x3fc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_p5ukw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_g3cla")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bi37h"]
 atlas = ExtResource("10_x5icp")
@@ -490,6 +547,14 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
+[node name="Crank_GUI" type="AnimatedSprite2D" parent="GUI/HUD/Panel/Left" unique_id=48826212]
+position = Vector2(143.00002, 777)
+scale = Vector2(0.165, 0.165)
+sprite_frames = SubResource("SpriteFrames_kbhuk")
+frame = 11
+frame_progress = 1.0
+script = ExtResource("13_4t017")
+
 [node name="Right" type="Control" parent="GUI/HUD/Panel" unique_id=548956848]
 layout_mode = 1
 anchors_preset = 15
@@ -814,3 +879,4 @@ draw_pass_1 = SubResource("PlaneMesh_pji83")
 
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="Player/Player" method="_on_terminal_finish_level_up"]
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/CRANK" method="_on_terminal_level_up_complete"]
+[connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="GUI/HUD/Panel/Left/Crank_GUI" method="_on_terminal_level_up_complete"]

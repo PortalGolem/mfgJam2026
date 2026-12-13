@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bwmaieo3snjcm"]
+
+[ext_resource type="PackedScene" uid="uid://srq0ruule4r7" path="res://assets/Models/Shiva/Shiva_Wings.glb" id="1_opjf8"]
+[ext_resource type="Texture2D" uid="uid://dr63tw7kg5j03" path="res://assets/Models/Shiva/Shiva_color.png" id="2_rtawy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8fhe"]
+shading_mode = 0
+albedo_texture = ExtResource("2_rtawy")
+
+[node name="Shiva - glb export" unique_id=101756743 instance=ExtResource("1_opjf8")]
+
+[node name="Shiva_Wings" parent="Armature_002/Skeleton3D" parent_id_path=PackedInt32Array(590405236) index="0" unique_id=2139228263]
+surface_material_override/0 = SubResource("StandardMaterial3D_w8fhe")

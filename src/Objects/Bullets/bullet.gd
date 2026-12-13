@@ -29,12 +29,10 @@ var direction:Vector3:
 func _physics_process(delta: float) -> void:
 	
 	##BULLET CONTROL##
-	if position.x < x_min - leave_border || position.x > x_min + leave_border:
+	if position.x < x_min - leave_border || position.x > x_max + leave_border:
 		queue_free()
-	if position.z < z_min - leave_border || position.z > z_min + leave_border:
+	if position.z < z_min - leave_border || position.z > z_max + leave_border:
 		queue_free()
-	
-	pass
 
 func direction_changed():
 	pass

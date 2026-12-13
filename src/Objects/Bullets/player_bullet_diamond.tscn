@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://qlbfrfxcsxbl"]
+
+[ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_gt3uv"]
+[ext_resource type="Texture2D" uid="uid://b4fg4vd2q0hfj" path="res://src/Objects/Bullets/bullet_diamond_blue.png" id="2_gt3uv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aafuv"]
+size = Vector3(0.21, 1, 0.625)
+
+[node name="Bullet" unique_id=232468880 instance=ExtResource("1_gt3uv")]
+collision_layer = 2
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1030831065]
+shape = SubResource("BoxShape3D_aafuv")
+
+[node name="Sprite3D" parent="." index="1" unique_id=36234954]
+texture = ExtResource("2_gt3uv")
