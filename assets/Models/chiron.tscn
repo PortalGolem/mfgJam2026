@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://qf6x0c60rte7" path="res://assets/Models/Chiron/Chiron_roughness.png" id="5_63roy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_liwc4"]
+cull_mode = 2
 albedo_texture = ExtResource("2_jych6")
 metallic = 1.0
 metallic_texture = ExtResource("4_nyxm2")
