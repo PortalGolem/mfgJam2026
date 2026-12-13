@@ -131,7 +131,7 @@ func _physics_process(delta: float) -> void:
 						bullet.direction = nextAction.direction
 					enemy.actionQueue.remove_at(0)
 				else:
-					enemy.path.global_position = enemy.pathFollower.global_position
+					enemy.path.global_position = enemy.pathFollower.global_position - enemy.path.curve.get_point_position(0)
 					enemy.path.curve = nextAction.curve
 					enemy.speed = nextAction.speed
 					enemy.pathFollower.progress = 0
