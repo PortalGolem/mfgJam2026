@@ -2,6 +2,38 @@
 
 [ext_resource type="PackedScene" uid="uid://b7l4tw535dobt" path="res://src/Objects/Bullets/DirectionalBullet.tscn" id="1_2wikf"]
 [ext_resource type="Script" uid="uid://b7hoe4bv47d77" path="res://src/Objects/Bullets/exploding_bullets.gd" id="2_ugbqi"]
+[ext_resource type="Texture2D" uid="uid://cjf11bp6wiqp1" path="res://assets/spritesheet.png" id="3_gnvv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qt80r"]
+atlas = ExtResource("3_gnvv2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8dke"]
+atlas = ExtResource("3_gnvv2")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6faft"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qt80r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8dke")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Bullet" unique_id=232468880 instance=ExtResource("1_2wikf")]
 script = ExtResource("2_ugbqi")
+
+[node name="Sprite3D" parent="." index="1" unique_id=36234954]
+transform = Transform3D(0.32212865, 0, 0, 0, -0.32212865, -4.864008e-08, 0, 4.864008e-08, -0.32212865, 0, 0.49322075, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." index="2" unique_id=695638404]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.99999994, 0, -0.99999994, -4.3711385e-08, 0, 0.5379201, 0)
+sprite_frames = SubResource("SpriteFrames_6faft")
+frame_progress = 0.8718793
+speed_scale = 1.5
