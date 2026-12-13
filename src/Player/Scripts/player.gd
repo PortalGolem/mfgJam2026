@@ -45,6 +45,7 @@ var z_max = (camera_height/2)
 var bulletTimer:float = 0
 
 var Shoot_Sound := preload("res://assets/Music/BulletShoot.mp3")
+var CrankReady_Sound := preload("res://assets/Music/CrankReady.mp3")
 
 var Shooting = false
 var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
@@ -248,6 +249,7 @@ func _on_hurt_box_hit_power_block() -> void:
 	blood_meter += 1
 	if blood_meter > blood_tick and not setUpTerminal:
 		setUpTerminal = true
+		AudioUtil.play_sound(CrankReady_Sound)
 		terminal._blood_ready()
 
 func _on_terminal_finish_level_up() -> void:
