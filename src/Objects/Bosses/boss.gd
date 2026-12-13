@@ -4,6 +4,8 @@ extends Node3D
 var sceneManager:SceneUtil
 @onready var animationTree:AnimationNodeStateMachinePlayback = $AnimationTree["parameters/playback"]
 
+var Hit_Sound := preload("res://assets/Music/BulletHit.mp3")
+
 var health:int = 100:
 	set(value):
 		health = clamp(value, 0, maxHealth)
@@ -31,5 +33,6 @@ func _ready() -> void:
 	healthBar.visible = true
 
 func _damage_box_hit(area):
+	AudioUtil.play_sound(Hit_Sound)
 	health -= 1
 	area.queue_free()

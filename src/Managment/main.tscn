@@ -461,6 +461,8 @@ color = Color(0.998, 0.998, 1.002, 0)
 
 [node name="Player" parent="Player" unique_id=930232710 instance=ExtResource("2_kkr81")]
 blood_meter = 0
+speed = 0.2
+defaultFireRate = 0.07
 
 [node name="GUI" type="Control" parent="." unique_id=14712387]
 layout_mode = 3

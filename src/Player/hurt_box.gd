@@ -20,6 +20,8 @@ var invincibilityTimer:float = 0
 var currentCollisionCount:int = 0
 @export var health:int = 100000
 
+var Death_Sound := preload("res://assets/Music/PlayerDeath.mp3")
+
 
 func _physics_process(delta: float) -> void:
 	if (invincibilityTimer > invincibilityTime) and not invincibilityStatus:
@@ -31,6 +33,7 @@ func _physics_process(delta: float) -> void:
 		
 		#set
 		if currentCollisionCount > 0:
+			AudioUtil.play_sound(Death_Sound)
 			invincibilityTimer = 0
 			health -= 1
 			hit.emit(health)

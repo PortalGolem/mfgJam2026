@@ -44,6 +44,8 @@ var z_min = -(camera_height/2)
 var z_max = (camera_height/2)
 var bulletTimer:float = 0
 
+var Shoot_Sound := preload("res://assets/Music/BulletShoot.mp3")
+
 var Shooting = false
 var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
 var dia_bullet:PackedScene = preload("res://src/Objects/Bullets/player_bullet_diamond.tscn")
@@ -127,6 +129,7 @@ func _physics_process(delta: float) -> void:
 	##SHOOTING##
 	bulletTimer += delta
 	if Shooting == true and canmove:
+		AudioUtil.play_sound(Shoot_Sound)
 		if CRANK == 11:
 			if bulletTimer > defaultFireRate/7:
 				bulletTimer = 0

@@ -6,6 +6,8 @@ var idNum:int
 var score = 50
 var bowser:float
 
+var Hit_Sound := preload("res://assets/Music/BulletHit.mp3")
+
 var block_types = [preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn"), preload("res://src/Objects/Enemies/Power Blocks/ScoreBlock.tscn")]
 var block_picked = preload("res://src/Objects/Enemies/Power Blocks/PowerBlock.tscn")
 
@@ -28,6 +30,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	# do death/damage here. This is called when hit by a bullet.
+	AudioUtil.play_sound(Hit_Sound)
 	hp -= 1
 	area.queue_free()
 	
