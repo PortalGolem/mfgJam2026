@@ -83,6 +83,7 @@ func _process(delta: float) -> void:
 				cameraNode.position = cameraInitalPosition
 		elif eventQueue[i] is DialogueEvent:
 			start_dialougue(eventQueue[i].filePath)
+			eventsToRemove.append(i)
 		elif eventQueue[i] is BossSpawn:
 			create_boss(eventQueue[i].sceneFile)
 			eventsToRemove.append(i)
