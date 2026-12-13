@@ -32,6 +32,7 @@ BossHealthBar=""
 StarParticles=""
 Player=""
 Dialogue=""
+Manager=""
 
 [input]
 
