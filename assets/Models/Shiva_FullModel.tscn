@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://5ll7y5aivs7v"]
 
-[ext_resource type="PackedScene" uid="uid://bwmaieo3snjcm" path="res://assets/Models/Shiva/Shiva_Wings.tscn" id="1_mr8ng"]
-[ext_resource type="PackedScene" uid="uid://denbru2vx5skk" path="res://assets/Models/Shiva/Shiva.tscn" id="2_1hpmx"]
+[ext_resource type="PackedScene" uid="uid://bwmaieo3snjcm" path="res://assets/Models/Shiva/Shiva_Wings.tscn" id="1_rdloq"]
+[ext_resource type="PackedScene" uid="uid://denbru2vx5skk" path="res://assets/Models/Shiva/Shiva.tscn" id="2_d3xvw"]
 
 [node name="ShivaFullModel" type="Node2D" unique_id=1795415133]
 
-[node name="Shiva - glb export" parent="." unique_id=101756743 instance=ExtResource("1_mr8ng")]
+[node name="Shiva - glb export" parent="." unique_id=101756743 instance=ExtResource("1_rdloq")]
 
-[node name="Shiva - glb export2" parent="." unique_id=1374941972 instance=ExtResource("2_1hpmx")]
+[node name="Shiva - glb export2" parent="." unique_id=1374941972 instance=ExtResource("2_d3xvw")]
