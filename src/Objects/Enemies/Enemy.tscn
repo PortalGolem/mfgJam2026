@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://15hdoicsnx6j"]
 
 [ext_resource type="Script" uid="uid://bfeviynq3nar5" path="res://src/Objects/Enemies/enemy.gd" id="1_j8pnr"]
+[ext_resource type="PackedScene" uid="uid://b5f8wcbc2knek" path="res://assets/Models/Lacky_Yeahpose.tscn" id="2_jkxmc"]
 
 [sub_resource type="Curve3D" id="Curve3D_lp3p6"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2codv"]
-shading_mode = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_37okk"]
-material = SubResource("StandardMaterial3D_2codv")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
 
@@ -19,13 +14,13 @@ script = ExtResource("1_j8pnr")
 [node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=1170636517]
 loop = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PathFollow3D" unique_id=1584732447]
-mesh = SubResource("BoxMesh_37okk")
-
 [node name="Area3D" type="Area3D" parent="PathFollow3D" unique_id=1288822321]
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PathFollow3D/Area3D" unique_id=1423470691]
 shape = SubResource("BoxShape3D_2m7an")
+
+[node name="Basic Enemy - pose export_001" parent="PathFollow3D" unique_id=1587185786 instance=ExtResource("2_jkxmc")]
+transform = Transform3D(1.91, 2.8112284e-09, -1.5790873e-07, 1.5932682e-07, -0.067355834, 1.8903649, -4.204735e-09, -1.2752223, -0.09984698, 0, 0.027414143, 1.7391201)
 
 [connection signal="area_entered" from="PathFollow3D/Area3D" to="." method="_on_area_3d_area_entered"]
