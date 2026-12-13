@@ -47,10 +47,6 @@ var Shooting = false
 var bullet:PackedScene = preload("res://src/Objects/Bullets/PlayerBullet.tscn")
 @onready var terminal:Terminal = $"../../GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal"
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	terminal.levelUpComplete.connect(_on_terminal_finish_level_up)
-
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Left"):
 		x_dir += -1

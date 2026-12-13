@@ -40,7 +40,7 @@ func _input(event: InputEvent) -> void:
 			terminalActive = false
 			currentCharacterCount = 0
 			textLabel.text = defaultText
-		else:
+		elif terminalAcceptingInput:
 			terminalActive = true
 			textLabel.text = ""
 	elif event.is_action_pressed("ConfirmTerminal") and currentCharacterCount > len(currentText):

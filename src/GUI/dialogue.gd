@@ -84,6 +84,7 @@ func _physics_process(delta: float) -> void:
 			var shit = character[page].substr(0, pee)
 			
 			if character[page][pee+1] == 'L':
+				print("CHARACTER!")
 				character_left = shit
 				var image = Image.new()
 				var itex = ImageTexture.new()
@@ -91,6 +92,7 @@ func _physics_process(delta: float) -> void:
 				character_left_portrait.texture = itex
 				highlight = false
 			else:
+				print("CHARACTER!")
 				character_right = shit
 				var image = Image.new()
 				var itex = ImageTexture.new()
