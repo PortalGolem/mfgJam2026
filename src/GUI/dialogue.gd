@@ -88,10 +88,14 @@ func _physics_process(delta: float) -> void:
 				var image = Image.new()
 				var itex = ImageTexture.new()
 				image.load(character_left)
-				character_left_portrait.texture = Texture2D.new()
+				character_left_portrait.texture = itex
 				highlight = false
 			else:
 				character_right = shit
+				var image = Image.new()
+				var itex = ImageTexture.new()
+				image.load(character_right)
+				character_left_portrait.texture = itex
 				highlight = true
 		
 		##display the faces
