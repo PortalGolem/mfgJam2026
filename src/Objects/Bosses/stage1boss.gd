@@ -30,9 +30,9 @@ func _physics_process(delta: float) -> void:
 	#  the timer variable is handled for us, you can check its current time and reset it manually
 	if health >= 500 && health <= 1000:
 		AttackPattern1()
-	if health >= 0 && health <= 500:
+	if health > 0 && health <= 500:
 		AttackPattern2()
-	elif health < 0:
+	elif health <= 0:
 		get_tree().get_first_node_in_group("WinScreen").visible = true
 		queue_free()
 

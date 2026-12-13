@@ -6,9 +6,9 @@
 *res://assets/GUI/Portraits/Aikla_Portrait.png*L
 "Yes, and we are alright.
 *res://assets/GUI/Portraits/Chiron_Portrait.png*R
-"Remember all the fun times we would have? Me and you, making shit, messing with the camps of UFE forces and--
+"Remember all the fun times we would have? Me and you, messing with the camps of UFE forces and--
 *res://assets/GUI/Portraits/Aikla_Portrait.png*L
-"Cut out the bullshit, Aikla
+"Cut out the nonsense, Aikla
 *res://assets/GUI/Portraits/Chiron_Portrait.png*R
 "We arent even close to being friends anymore. To think that you of all people wouldve joined them.
 "Chiron… You don’t understand. You know what they would’ve done if I refused.
