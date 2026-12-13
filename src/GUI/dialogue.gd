@@ -4,7 +4,7 @@ extends Control
 @onready var textbox = $Box/MarginContainer/RichTextLabel
 
 var text_file = "res://example.txt"
-var text_file_current = "res://stupid.txt"
+var text_file_current = "res://example.txt"
 var text_content = ""
 
 var text = ["WOW I AM SOOOO GAY WHAT", "haiahaihaiiaa"]
@@ -24,7 +24,7 @@ var char_spd = 0.3
 
 var text_snd = null
 
-var in_use = true
+var in_use = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		text = []
 		character = []
 		$Box.visible = true
+		in_use = true
 		
 		var poop = 0
 		while not text_content.eof_reached(): # iterate through all lines until the end of file is reached
