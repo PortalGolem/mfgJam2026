@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 			#return currentEnemy
 	#return null
 
-func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurve:Curve3D, startPosition:Vector3) -> int:
+func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurve:Curve3D, startPosition:Vector3, health:int = 1) -> int:
 
 	#var enemy:Enemy = getEnemyFromBank(enemyScene)
 	
@@ -171,6 +171,7 @@ func create_enemy(enemyScene:PackedScene, startTime:float, speed:float, moveCurv
 	newEnemy.path.position = startPosition
 	newEnemy.path.connect("die", _enemy_die)
 	newEnemy.path.idNum = currentEnemies.size() - 1
+	newEnemy.path.hp = health
 	
 	return currentEnemies.size() - 1
 
