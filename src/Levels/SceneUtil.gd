@@ -32,12 +32,19 @@ class ScreenShake:
 	var timeSinceLastShake:float
 	var maxShakeSpeed:float
 
+class DialogueEvent:
+	extends Event
+	var filePath:String
+
 var currentEnemies:Array[Enemy] = []
 var currentPlanets:Array[Bullet] = []
 var initialPlanetSpeed:Array[float] = []
 var starParticles:GPUParticles3D
 var cameraNode:Node3D
 var cameraInitalPosition:Vector3
+var player:Player
+var dialogueManager:Dialogue
+var timerPaused:bool
 
 var eventQueue:Array[Event] = []
 
@@ -45,6 +52,8 @@ var timer:float = 0
 
 func _ready() -> void:
 	starParticles = get_tree().get_nodes_in_group("StarParticles")[0]
+	player = get_tree().get_nodes_in_group("Player")[0]
+	dialogueManager = get_tree().get_nodes_in_group("Dialogue")[0]
 	cameraNode = get_viewport().get_camera_3d() 
 	cameraInitalPosition = cameraNode.position
 	timer = 0
@@ -52,6 +61,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var eventsToRemove:Array[int] = []
 	for i in range(eventQueue.size()):
+		if timer < eventQueue[i].startTime:
+			continue
 		if eventQueue[i] is ScreenShake:
 			eventQueue[i].timeRemaining -= delta
 			eventQueue[i].timeSinceLastShake += delta
@@ -61,11 +72,15 @@ func _process(delta: float) -> void:
 			if eventQueue[i].timeRemaining <= 0:
 				eventsToRemove.append(i)
 				cameraNode.position = cameraInitalPosition
+		elif eventQueue[i] is DialogueEvent:
+			start_dialougue(eventQueue[i].filePath)
 	eventsToRemove.reverse()
-	for i in eventsToRemove:
+	for i in eventsToRemove: 
 		eventQueue.remove_at(i)
 
 func _physics_process(delta: float) -> void:
+	if timerPaused:
+		return
 	timer += delta
 	for enemyID in range(currentEnemies.size()):
 		
@@ -236,8 +251,28 @@ func set_planet_scroll_speed_multiplier(speedMultiplier:float):
 
 func screen_shake(intensity:float, startTime:float, duration:float, shakeSpeed:float):
 	eventQueue.append(ScreenShake.new())
-	var index = eventQueue.size() - 1
+	var index = -1
 	eventQueue[index].startTime = startTime
 	eventQueue[index].timeRemaining = duration
 	eventQueue[index].intesity = intensity
 	eventQueue[index].maxShakeSpeed = shakeSpeed
+
+func queue_start_dialogue(dialoguePath:String, startTime:float):
+	eventQueue.append(DialogueEvent.new())
+	eventQueue[-1].startTime = startTime
+	eventQueue[-1].filePath = dialoguePath
+	
+func start_dialougue(dialoguePath:String):
+	timerPaused = true
+	player.get_child(1).invincibilityStatus = true
+	dialogueManager.text_file = dialoguePath
+
+func end_dialougue():
+	timerPaused = false
+	player.get_child(1).invincibilityStatus = false
+
+func get_player_position() -> Vector3:
+	return player.global_position
+
+func get_player_node() -> Node3D:
+	return player

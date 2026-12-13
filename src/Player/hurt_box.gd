@@ -11,6 +11,7 @@ signal hitScoreBlock
 #visuals
 var gone_time = 1.5
 var gone_timer = 0
+var invincibilityStatus:bool
 
 
 #this is in seconds
@@ -21,7 +22,7 @@ var currentCollisionCount:int = 0
 
 
 func _physics_process(delta: float) -> void:
-	if (invincibilityTimer > invincibilityTime):
+	if (invincibilityTimer > invincibilityTime) and not invincibilityStatus:
 		#defaults
 		var material = $"../MeshInstance3D".get_active_material(0) as StandardMaterial3D
 		material.albedo_color.a = 1
