@@ -88,11 +88,16 @@ func _physics_process(delta: float) -> void:
 				character_left = shit
 				character_left_portrait.texture = load(character_left)
 				highlight = false
+				character_left_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
+				character_right_portrait.modulate = Color(0.5, 0.5, 0.5, 1)
 			else:
 				print("set up character right")
 				character_right = shit
 				character_right_portrait.texture = load(character_right)
 				highlight = true
+				character_right_portrait.modulate = Color(1.0, 1.0, 1.0, 1.0)
+				character_left_portrait.modulate = Color(0.5, 0.5, 0.5, 1)
+				
 		
 		##display the faces
 		var z = 10
