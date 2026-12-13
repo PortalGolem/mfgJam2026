@@ -18,7 +18,7 @@ var invincibilityStatus:bool
 @export var invincibilityTime:float = 4 + gone_time
 var invincibilityTimer:float = 0
 var currentCollisionCount:int = 0
-@export var health:int = 3
+@export var health:int = 100000
 
 
 func _physics_process(delta: float) -> void:

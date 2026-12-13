@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://6p84uv751ot5"]
+
+[ext_resource type="PackedScene" uid="uid://l263565euiyh" path="res://assets/Models/Lacky/Lacky_RockL.glb" id="1_pvwk0"]
+[ext_resource type="Texture2D" uid="uid://w1aket80yt2w" path="res://assets/Models/Lacky/Lacky_Color.png" id="2_tdt7i"]
+[ext_resource type="Texture2D" uid="uid://6yc074rmhq0d" path="res://assets/Models/Lacky/Lacky_Emission.png" id="3_laer5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_swxmk"]
+albedo_texture = ExtResource("2_tdt7i")
+emission_enabled = true
+emission_energy_multiplier = 3.0
+emission_texture = ExtResource("3_laer5")
+
+[node name="Basic Enemy - pose export_003" unique_id=151456055 instance=ExtResource("1_pvwk0")]
+
+[node name="Lacky_005" parent="." index="0" unique_id=186272751]
+transform = Transform3D(-0.55, 0, 0, 0, 2.4041263e-08, 0.55, 0, -0.55, 2.4041263e-08, 0.11303479, 1.1952587, -0.13471472)
+surface_material_override/0 = SubResource("StandardMaterial3D_swxmk")

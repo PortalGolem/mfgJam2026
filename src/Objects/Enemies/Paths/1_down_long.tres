@@ -1,0 +1,8 @@
+[gd_resource type="Curve3D" format=3 uid="uid://b87rl5re224pv"]
+
+[resource]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -20.387386, 0, 0, 0, 0, 0, 0, 0, 0, 3.002, 0, 0, 0, 0, 0, 0, 0, 0, 19.691673),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3

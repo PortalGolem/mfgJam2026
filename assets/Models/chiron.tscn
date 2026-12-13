@@ -10,5 +10,5 @@ albedo_texture = ExtResource("2_jych6")
 
 [node name="Chiron - glb export" unique_id=1356281798 instance=ExtResource("1_jbxsq")]
 
-[node name="Chiron" parent="." index="0" unique_id=1903665631]
+[node name="Chiron" parent="." index="0" unique_id=71527014]
 surface_material_override/0 = SubResource("StandardMaterial3D_liwc4")

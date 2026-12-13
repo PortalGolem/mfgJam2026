@@ -54,7 +54,7 @@ func _input(event: InputEvent) -> void:
 		textLabel.text = textLabel.text + "\nCrank setup complete. Ready to crank it up..."
 	elif terminalActive and event is InputEventKey and event.pressed and event.keycode not in ARROW_KEYS:
 		# check for any keyboard input and update terminal
-		currentCharacterCount += 1
+		currentCharacterCount += 3
 		textLabel.text = currentText.left(currentCharacterCount)
 		
 func _process(delta: float) -> void:
