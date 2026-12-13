@@ -6,7 +6,7 @@
 [sub_resource type="Curve3D" id="Curve3D_lp3p6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2m7an"]
-size = Vector3(0.495, 1, 0.795)
+size = Vector3(0.7, 1, 1)
 
 [node name="Enemy" type="Path3D" unique_id=1729228558]
 curve = SubResource("Curve3D_lp3p6")
