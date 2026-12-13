@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bm2ywalt3pu42" path="res://src/GUI/score_display.gd" id="9_3l1wx"]
 [ext_resource type="Texture2D" uid="uid://donnsr2gtw0bj" path="res://src/GUI/stage_card_test.png" id="11_56tpt"]
 [ext_resource type="Script" uid="uid://c2gh5vpc2qf5l" path="res://src/GUI/stage_cards.gd" id="11_58wxf"]
+[ext_resource type="Texture2D" uid="uid://c7vnjwjw03yab" path="res://icon.svg" id="13_akkic"]
+[ext_resource type="Script" uid="uid://ck5mkuy0smxu1" path="res://src/GUI/stage_clear.gd" id="13_e847j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
@@ -201,17 +203,18 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -335.0
+offset_left = -378.99988
 offset_top = 82.0
-offset_right = -87.0
+offset_right = -130.99988
 offset_bottom = 308.0
 grow_horizontal = 0
+scale = Vector2(2.5, 2.5)
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_fonts/normal_font = ExtResource("4_iwjip")
 theme_override_fonts/italics_font = ExtResource("5_yitmd")
-theme_override_font_sizes/italics_font_size = 23
+theme_override_font_sizes/italics_font_size = 13
 bbcode_enabled = true
 text = "[i] SCORE: 12030203102
 
@@ -281,6 +284,71 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("11_56tpt")
+
+[node name="StageClear" type="Control" parent="GUI/HUD" unique_id=1312492255]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_e847j")
+
+[node name="StageClear" type="TextureRect" parent="GUI/HUD/StageClear" unique_id=1333369597]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_akkic")
+
+[node name="ScoreDisplay" type="RichTextLabel" parent="GUI/HUD/StageClear" unique_id=461807044]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -262.0
+offset_top = -263.0
+offset_right = -38.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.5, 2.5)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("4_iwjip")
+theme_override_fonts/italics_font = ExtResource("5_yitmd")
+theme_override_font_sizes/italics_font_size = 23
+bbcode_enabled = true
+text = "STAGE CLEAR
+
+Score = 203203023
+
+Cumulative Score = 12301293
+
+Lives Left = 3 
+
+ 
+TOTAL = 021381203"
+scroll_active = false
+vertical_alignment = 1
 
 [node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
 layout_mode = 1
