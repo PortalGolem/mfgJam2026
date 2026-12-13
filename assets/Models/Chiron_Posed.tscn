@@ -9,5 +9,5 @@ albedo_texture = ExtResource("2_jlt0h")
 
 [node name="Chiron - pose export_001" unique_id=1131369874 instance=ExtResource("1_slpmh")]
 
-[node name="FLOW-AR 48_004" parent="." index="0" unique_id=1229409865]
+[node name="FLOW-AR 48_004" parent="." index="0" unique_id=175674920]
 surface_material_override/0 = SubResource("StandardMaterial3D_e7jf7")

@@ -104,6 +104,7 @@ func _ready() -> void:
 		floatyEnemyAttack(ptime2, Vector3(-9, 0, 0), one_down_right, bullspd)
 		floatyEnemyAttack(ptime2, Vector3(3, 0, 0), one_down_left, bullspd)
 	
+	sceneManager.queue_start_dialogue("res://Larry.txt", 114)
 	sceneManager.queue_create_boss(boss, 115)
 	
 

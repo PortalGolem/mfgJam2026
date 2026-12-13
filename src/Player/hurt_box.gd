@@ -24,9 +24,10 @@ var currentCollisionCount:int = 0
 func _physics_process(delta: float) -> void:
 	if (invincibilityTimer > invincibilityTime) and not invincibilityStatus:
 		#defaults
-		var material = $"../Chiron - glb export".get_child(0).get_active_material(0) as StandardMaterial3D
-		material.albedo_color = Color(1, 1, 1, 1)
-		$"../Chiron - glb export".get_child(0).set_surface_override_material(0, material)
+		for i:int in range(4):
+			var material = $"../ChironFullModel".get_child(i).get_child(0).get_active_material(0) as StandardMaterial3D
+			material.albedo_color = Color(1, 1, 1, 1)
+			$"../ChironFullModel".get_child(i).get_child(0).set_surface_override_material(0, material)
 		
 		#set
 		if currentCollisionCount > 0:
@@ -51,11 +52,12 @@ func _physics_process(delta: float) -> void:
 				
 		#write flash code later
 		if gone_timer <= 0:
-			var material = $"../Chiron - glb export".get_child(0).get_active_material(0) as StandardMaterial3D
-			material.albedo_color = Color(0.5, 0.5, 0.5, 1.0)
-			$"../Chiron - glb export".get_child(0).set_surface_override_material(0, material)
+			for i:int in range(4):
+				var material = $"../ChironFullModel".get_child(i).get_child(0).get_active_material(0) as StandardMaterial3D
+				material.albedo_color = Color(0.5, 0.5, 0.5, 1.0)
+				$"../ChironFullModel".get_child(i).get_child(0).set_surface_override_material(0, material)
 				
-
+				
 func _on_body_entered(_body: Node3D) -> void:
 	if _body.get_parent_node_3d() is ScoreBlock:
 		hitScoreBlock.emit()
