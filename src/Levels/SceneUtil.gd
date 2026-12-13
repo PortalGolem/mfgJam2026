@@ -253,7 +253,7 @@ func _enemy_die(idNumber:int):
 
 func queue_create_boss(bossScene:PackedScene, startTime:float):
 	eventQueue.append(BossSpawn.new())
-	var index:int = eventQueue.size()
+	var index:int = eventQueue.size() - 1
 	eventQueue[index].sceneFile = bossScene
 	eventQueue[index].startTime = startTime
 
