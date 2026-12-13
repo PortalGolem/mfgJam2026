@@ -118,6 +118,7 @@ func _physics_process(delta: float) -> void:
 			elif nextAction.startTime <= timer and nextAction.queueProgress <= enemy.pathFollower.progress_ratio and enemy.actionQueue.size() > 0:
 				if nextAction.offsetTime > 0:
 					nextAction.startTime = timer + nextAction.offsetTime
+					nextAction.offsetTime = 0
 					continue
 				if nextAction.shoot:
 					var bullet:Bullet = nextAction.bullet.instantiate()
