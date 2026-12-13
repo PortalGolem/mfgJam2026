@@ -30,6 +30,8 @@ window/stretch/mode="viewport"
 
 BossHealthBar=""
 StarParticles=""
+Player=""
+Dialogue=""
 
 [input]
 

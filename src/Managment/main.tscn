@@ -350,7 +350,7 @@ TOTAL = 021381203"
 scroll_active = false
 vertical_alignment = 1
 
-[node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516]
+[node name="Dialogue" type="Control" parent="GUI" unique_id=1812482516 groups=["Dialogue"]]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

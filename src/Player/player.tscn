@@ -23,7 +23,7 @@ stencil_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_kbhuk"]
 
-[node name="Player" type="Node3D" unique_id=1572074628]
+[node name="Player" type="Node3D" unique_id=1572074628 groups=["Player"]]
 script = ExtResource("1_1gn11")
 blood_meter = 61
 

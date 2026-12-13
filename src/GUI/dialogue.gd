@@ -1,3 +1,4 @@
+class_name Dialogue
 extends Control
 
 @onready var textbox = $Box/MarginContainer/RichTextLabel
