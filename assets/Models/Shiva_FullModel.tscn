@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5ll7y5aivs7v"]
 
 [ext_resource type="PackedScene" uid="uid://bwmaieo3snjcm" path="res://assets/Models/Shiva/Shiva_Wings.tscn" id="1_mr8ng"]
-[ext_resource type="PackedScene" uid="uid://denbru2vx5skk" path="res://assets/Models/Shiva.tscn" id="2_1hpmx"]
+[ext_resource type="PackedScene" uid="uid://denbru2vx5skk" path="res://assets/Models/Shiva/Shiva.tscn" id="2_1hpmx"]
 
 [node name="ShivaFullModel" type="Node2D" unique_id=1795415133]
 

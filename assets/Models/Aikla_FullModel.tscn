@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cj6g0e5dxa3io"]
+
+[ext_resource type="PackedScene" uid="uid://cw1jv1wgcylp4" path="res://assets/Models/Aikla/Aikla.tscn" id="1_026th"]
+[ext_resource type="PackedScene" uid="uid://bunwdjlv2xr3o" path="res://assets/Models/Aikla/Flamethrower.tscn" id="2_su51f"]
+[ext_resource type="PackedScene" uid="uid://ffoc3omtfkko" path="res://assets/Models/Aikla/GasTank.tscn" id="3_cddlv"]
+[ext_resource type="PackedScene" uid="uid://byxecgldauo4f" path="res://assets/Models/Aikla/Skirt.tscn" id="4_nlp1i"]
+[ext_resource type="PackedScene" uid="uid://h3oi8h472rve" path="res://assets/Models/Aikla/Tube.tscn" id="5_hdl8s"]
+
+[node name="AiklaFull" type="Node2D" unique_id=384077163]
+
+[node name="Aikla - pose export" parent="." unique_id=871115807 instance=ExtResource("1_026th")]
+
+[node name="Aikla - pose export2" parent="." unique_id=1965625874 instance=ExtResource("2_su51f")]
+
+[node name="Aikla - glb export" parent="." unique_id=1758845715 instance=ExtResource("3_cddlv")]
+
+[node name="Aikla - glb export2" parent="." unique_id=396224336 instance=ExtResource("4_nlp1i")]
+transform = Transform3D(1, 0, 0, 0, 0.99838537, -0.05680318, 0, 0.05680318, 0.99838537, 0, 0, -0.07814449)
+
+[node name="Aikla - pose export3" parent="." unique_id=787370352 instance=ExtResource("5_hdl8s")]
