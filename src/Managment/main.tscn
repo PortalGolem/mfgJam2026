@@ -31,7 +31,7 @@
 [ext_resource type="Script" uid="uid://ck5mkuy0smxu1" path="res://src/GUI/stage_clear.gd" id="13_e847j"]
 [ext_resource type="Script" uid="uid://c2idi0rahn2u" path="res://src/GUI/crank.gd" id="15_nv3bs"]
 [ext_resource type="Texture2D" uid="uid://civ5c13vwc4yv" path="res://src/GUI/CRANK.png" id="16_x5icp"]
-[ext_resource type="Curve3D" uid="uid://c7nbvtiltmddf" path="res://src/Objects/Enemies/Paths/1_down_right.tres" id="32_esc7p"]
+[ext_resource type="Curve3D" uid="uid://crsygqt7lb87w" path="res://src/Objects/Enemies/Paths/1_down.tres" id="32_esc7p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2m7an"]
 shader = ExtResource("8_orcbp")
@@ -463,7 +463,6 @@ color = Color(0.998, 0.998, 1.002, 0)
 [node name="Player" type="Node3D" parent="." unique_id=1352516445]
 
 [node name="Player" parent="Player" unique_id=930232710 instance=ExtResource("2_kkr81")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.887671)
 blood_meter = 0
 
 [node name="GUI" type="Control" parent="." unique_id=14712387]
@@ -881,7 +880,6 @@ process_material = SubResource("ParticleProcessMaterial_jq2tr")
 draw_pass_1 = SubResource("PlaneMesh_pji83")
 
 [node name="Path3D" type="Path3D" parent="." unique_id=876173024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.390577, 0, 0)
 curve = ExtResource("32_esc7p")
 
 [connection signal="levelUpComplete" from="GUI/HUD/Panel/Left/VBoxContainer/MarginContainer/Terminal" to="Player/Player" method="_on_terminal_finish_level_up"]
