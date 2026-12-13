@@ -18,7 +18,6 @@ var health:int = 100:
 		maxHealth = value
 		health =  maxHealth
 			
-var timer:int = 0
 var healthBar:BossHealthBar
 
 signal die
