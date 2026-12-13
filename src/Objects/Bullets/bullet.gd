@@ -1,7 +1,7 @@
 class_name Bullet
 extends Node3D
 
-@export var leave_border = 5
+@export var leave_border = 0.5
 
 # make sure to also change this in the player script
 # if this ever needs to be changed
