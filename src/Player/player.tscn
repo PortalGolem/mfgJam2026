@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://da411w0o3q1aw" path="res://src/Player/Scripts/player.gd" id="1_1gn11"]
 [ext_resource type="Script" uid="uid://ba307gxa24wbw" path="res://src/Player/hurt_box.gd" id="2_fdvkn"]
 [ext_resource type="Script" uid="uid://cxa8rcyq7g0qt" path="res://src/Player/hitbox_marker_player_follow.gd" id="3_chuli"]
-[ext_resource type="PackedScene" uid="uid://cys5ul6ta4gou" path="res://assets/Models/chiron.tscn" id="4_k8bx2"]
+[ext_resource type="PackedScene" uid="uid://b4suesf2va1qm" path="res://assets/Models/Chiron_FullModel.tscn" id="4_k8bx2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_alv7v"]
 transparency = 1
@@ -51,8 +51,8 @@ script = ExtResource("3_chuli")
 [node name="Point" type="Node3D" parent="." unique_id=2120894085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57357717, 0)
 
-[node name="Chiron - glb export" parent="." unique_id=1356281798 instance=ExtResource("4_k8bx2")]
-transform = Transform3D(-1.369, 1.2804443e-07, -6.600236e-15, 0, -3.7067256e-08, -1, -2.0671325e-07, -0.848, 4.371139e-08, -0.0016403198, 0, 0.87575316)
+[node name="ChironFullModel" parent="." unique_id=1938196312 instance=ExtResource("4_k8bx2")]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, -4.414918e-08, 0.5050077, -0.86311483, 7.5455894e-08, -0.86311483, -0.5050077, 0, -0.59264266, 0.96165466)
 
 [connection signal="area_entered" from="HurtBox" to="HurtBox" method="_on_body_entered"]
 [connection signal="area_exited" from="HurtBox" to="HurtBox" method="_on_body_exited"]

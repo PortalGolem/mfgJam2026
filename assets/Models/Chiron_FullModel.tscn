@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1knq87h78qbk" path="res://assets/Models/Flow-AR.tscn" id="2_02grs"]
 [ext_resource type="PackedScene" uid="uid://gicg4ql82w6h" path="res://assets/Models/Gun.tscn" id="3_02grs"]
 
-[node name="ChironFullModel" type="Node2D" unique_id=140795328]
+[node name="ChironFullModel" type="Node3D" unique_id=1938196312]
 
 [node name="Chiron - pose export_001" parent="." unique_id=1131369874 instance=ExtResource("1_1yc2f")]
 

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://byxecgldauo4f" path="res://assets/Models/Aikla/Skirt.tscn" id="4_o7163"]
 [ext_resource type="PackedScene" uid="uid://h3oi8h472rve" path="res://assets/Models/Aikla/Tube.tscn" id="5_o3746"]
 
-[node name="AiklaFull" type="Node2D" unique_id=384077163]
+[node name="AiklaFull" type="Node3D" unique_id=1999797259]
 
 [node name="Aikla - pose export" parent="." unique_id=871115807 instance=ExtResource("1_mreed")]
 
