@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ds2y140pay745"]
+
+[ext_resource type="PackedScene" uid="uid://dnhurp0u0li4c" path="res://assets/Models/The Strongest Man/StrongMan_Helmet.tscn" id="1_1sa87"]
+[ext_resource type="PackedScene" uid="uid://dfxai6mq3sb3r" path="res://assets/Models/The Strongest Man/the_strongest_man_in_the_universe.tscn" id="2_gvegf"]
+
+[node name="StrongManFull" type="Node2D" unique_id=1907982508]
+
+[node name="The Strongest Man In The Universe" parent="." unique_id=1861622277 instance=ExtResource("1_1sa87")]
+
+[node name="The Strongest Man In The Universe - pose export" parent="." unique_id=1560322125 instance=ExtResource("2_gvegf")]
