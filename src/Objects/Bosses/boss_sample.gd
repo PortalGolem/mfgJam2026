@@ -34,10 +34,11 @@ func _process(delta: float) -> void:
 	elif health > 30 and timer > 5:
 		timer = 0
 		AttackPattern3()
-# Stage 1 attacks:
 
 func AttckPattern1():
-	pass
+	for i in range(20):
+		#sceneManager.spawn_bullet()
+		pass
 
 func AttackPattern2():
 	pass
